@@ -221,6 +221,17 @@
     dialog::backdrop {
       background: #36221e88;
     }
+    #paint {
+      padding: 8px 14px;
+      border-radius: 18px;
+      background: #fffaf2;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    #paint[hidden] { display: none; }
+    .swatches { display: flex; justify-content: center; gap: 8px; margin: 8px; }
+    .swatch { width: 34px; height: 34px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #decabb; }
+    .swatch.on { box-shadow: 0 0 0 3px #bd857b; }
     .ver {
       position: fixed;
       left: 10px;
@@ -237,11 +248,16 @@
   <span class="ver">花屿小屋 3D · v1.3.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
+    ><button id="money" onclick="tasks()">✿ 160</button
+    ><button id="house" onclick="homes()">户型</button
+    ><button id="quest" onclick="tasks()">委托</button
+    ><button onclick="themeDialog()">配色</button
     ><button onclick="night()">昼夜</button
     ><button onclick="reset()">复位</button>
   </header>
   <main><section id="tools"></section></main>
   <footer>
+    <div id="paint" hidden></div>
     <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
     <nav></nav>
     <article></article>
