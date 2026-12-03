@@ -226,13 +226,19 @@
       background: #36221e88;
     }
     #paint {
-      padding: 8px 14px;
+      position: relative;
+      z-index: 8;
+      padding: 10px 14px;
       border-radius: 18px;
       background: #fffaf2;
+      border: 2px solid #f0c9b8;
+      box-shadow: 0 3px 14px #814c3522;
       margin-bottom: 8px;
       text-align: center;
     }
     #paint[hidden] { display: none; }
+    .paint-title { display:block; font-size:14px; color:#794c40; }
+    .paint-help { display:block; font-size:11px; color:#9a7868; }
     .swatches { display: flex; justify-content: center; gap: 8px; margin: 8px; }
     .swatch { width: 34px; height: 34px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #decabb; }
     .swatch.on { box-shadow: 0 0 0 3px #bd857b; }
@@ -249,7 +255,7 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.4.0</span>
+  <span class="ver">花屿小屋 3D · v1.5.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button id="money" onclick="tasks()">✿ 160</button
