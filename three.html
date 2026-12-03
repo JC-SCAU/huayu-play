@@ -96,21 +96,50 @@
       flex-shrink: 0;
     }
     nav {
-      flex-wrap: wrap;
-      justify-content: center;
-      padding: 6px 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      justify-content: flex-start;
+      padding: 4px 0 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav::-webkit-scrollbar,
+    article::-webkit-scrollbar {
+      display: none;
     }
     nav button {
       background: #f7e7d9;
+      padding: 6px 13px;
+      font-size: 13px;
+      flex: 0 0 auto;
+      border-radius: 15px;
+    }
+    nav button.on {
+      background: #ce604e;
+      color: white;
+      font-weight: 700;
+    }
+    article {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 4px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    article button {
+      background: #f7e7d9;
       padding: 4px;
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
       border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    nav img {
+    article img {
       width: 100%;
       height: 100%;
       object-fit: contain;
@@ -199,7 +228,7 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.2.0</span>
+  <span class="ver">花屿小屋 3D · v1.3.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button onclick="night()">昼夜</button
@@ -209,6 +238,7 @@
   <footer>
     <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
     <nav></nav>
+    <article></article>
     <section>
       <button onclick="undo()">撤销</button
       ><button onclick="list()">房间清单</button
