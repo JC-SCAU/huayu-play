@@ -197,51 +197,14 @@
       max-height: 70vh;
       object-fit: contain;
     }
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 9px;
-      margin: 12px 0;
-    }
-    .swatch {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 1px #d9c4b2;
-      border-radius: 50%;
-    }
-    .swatch.on {
-      box-shadow: 0 0 0 3px #ce604e;
-    }
-    dialog input[type="color"] {
-      width: 54px;
-      height: 34px;
-      padding: 0;
-      border: 0;
-      background: none;
-      vertical-align: middle;
-    }
-    dialog::backdrop {
-      background: #36221e88;
-    }
-    #paint {
-      position: relative;
-      z-index: 8;
-      padding: 10px 14px;
-      border-radius: 18px;
-      background: #fffaf2;
-      border: 2px solid #f0c9b8;
-      box-shadow: 0 3px 14px #814c3522;
-      margin-bottom: 8px;
-      text-align: center;
-    }
-    #paint[hidden] { display: none; }
+    .color-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; max-height:min(25dvh,210px); overflow-y:auto; overscroll-behavior:contain; padding:4px 3px; margin:8px auto 4px; max-width:330px; scrollbar-width:thin; scrollbar-color:#d8b7a7 #f6e9df; }
+    .color-tile { display:block; width:100%; aspect-ratio:1; min-width:0; padding:0; border:2px solid #fff; border-radius:5px; box-shadow:0 1px 3px #563b3026; cursor:pointer; }
+    .color-tile.active { outline:2px solid #a34d41; outline-offset:1px; z-index:1; }
+    #paint { position:relative; z-index:8; padding:8px 12px; border-radius:18px; background:#fffaf2; border:2px solid #f0c9b8; box-shadow:0 3px 14px #814c3522; margin-bottom:8px; text-align:center; }
+    #paint[hidden] { display:none; }
     .paint-title { display:block; font-size:14px; color:#794c40; }
     .paint-help { display:block; font-size:11px; color:#9a7868; }
-    .swatches { display: flex; justify-content: center; gap: 8px; margin: 8px; }
-    .swatch { width: 34px; height: 34px; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #decabb; }
-    .swatch.on { box-shadow: 0 0 0 3px #bd857b; }
+    footer.editing nav, footer.editing article, footer.editing > section, footer.editing #hint { display:none; }
     .ver {
       position: fixed;
       left: 10px;
@@ -255,7 +218,7 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.5.1</span>
+  <span class="ver">花屿小屋 3D · v1.6.1</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button id="money" onclick="tasks()">✿ 160</button
