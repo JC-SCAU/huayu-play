@@ -2,11 +2,16 @@
 <html lang="zh-CN">
   <meta charset="utf-8" /><meta
     name="viewport"
-    content="width=device-width,initial-scale=1,viewport-fit=cover"
+    content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover"
   /><title>花屿小屋 · 3D</title
   ><style>
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html,
+    body {
+      touch-action: manipulation;
     }
     body {
       margin: 0;
@@ -16,6 +21,7 @@
       background: radial-gradient(ellipse, #fff8df, #f9d9c7);
       font: 15px system-ui;
       color: #593e36;
+      overflow: hidden;
     }
     header,
     nav,
@@ -25,23 +31,12 @@
       gap: 6px;
     }
     header {
-      padding: 12px 104px 12px 14px;
+      padding: 12px 14px;
       flex-wrap: wrap;
     }
     b {
       font-size: 21px;
       margin-right: auto;
-    }
-    .back {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      right: 12px;
-      z-index: 10;
-      background: #ce604e;
-      color: #fff;
-      font-weight: 700;
-      padding: 10px 14px;
-      box-shadow: 0 3px 9px #ce604e66;
     }
     small {
       display: block;
@@ -49,10 +44,8 @@
       font-weight: 400;
       letter-spacing: 2px;
     }
-    button,
-    a {
+    button {
       cursor: pointer;
-      text-decoration: none;
       border: 0;
       border-radius: 18px;
       background: #fff9ef;
@@ -70,22 +63,58 @@
       display: block;
       touch-action: none;
     }
+    #tools {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 6;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      pointer-events: none;
+    }
+    #tools:empty {
+      display: none;
+    }
+    #tools > * {
+      pointer-events: auto;
+    }
+    #tools button,
+    #tools .slider {
+      background: #fff9efdd;
+      box-shadow: 0 2px 8px #0002;
+    }
+    #tools button {
+      padding: 8px 11px;
+      font-size: 13px;
+    }
     footer {
-      padding: 12px 14px max(15px, env(safe-area-inset-bottom));
+      padding: 10px 14px max(12px, env(safe-area-inset-bottom));
       background: #fffaf2;
       border-radius: 25px 25px 0 0;
+      flex-shrink: 0;
     }
     nav {
       flex-wrap: wrap;
       justify-content: center;
-      padding: 9px 0;
+      padding: 6px 0;
     }
     nav button {
       background: #f7e7d9;
-      padding: 8px 11px;
+      padding: 4px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    footer > section:first-of-type {
-      min-height: 43px;
+    nav img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
     }
     section {
       justify-content: center;
@@ -108,6 +137,8 @@
       gap: 5px;
       font-size: 12px;
       color: #8a6553;
+      border-radius: 18px;
+      padding: 6px 10px;
     }
     .slider input {
       width: min(30vw, 180px);
@@ -115,7 +146,7 @@
     #hint {
       text-align: center;
       font-size: 13px;
-      padding: 5px;
+      padding: 4px;
     }
     dialog {
       max-width: 94%;
@@ -126,6 +157,31 @@
       width: 100%;
       max-height: 70vh;
       object-fit: contain;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+      margin: 12px 0;
+    }
+    .swatch {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px #d9c4b2;
+      border-radius: 50%;
+    }
+    .swatch.on {
+      box-shadow: 0 0 0 3px #ce604e;
+    }
+    dialog input[type="color"] {
+      width: 54px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      background: none;
+      vertical-align: middle;
     }
     dialog::backdrop {
       background: #36221e88;
@@ -143,17 +199,15 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.1.0</span>
-  <a class="back" href="./">← 返回</a>
+  <span class="ver">花屿小屋 3D · v1.2.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button onclick="night()">昼夜</button
     ><button onclick="reset()">复位</button>
   </header>
-  <main></main>
+  <main><section id="tools"></section></main>
   <footer>
     <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
-    <section></section>
     <nav></nav>
     <section>
       <button onclick="undo()">撤销</button
