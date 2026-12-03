@@ -1,4 +1,153 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>花屿小屋 · 3D</title><style>
-*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:radial-gradient(ellipse,#fff8df,#f9d9c7);font:15px system-ui;color:#593e36}header,nav,section{display:flex;align-items:center;gap:6px}header{padding:16px}b{font-size:21px;margin-right:auto}small{display:block;font-size:11px;font-weight:400;letter-spacing:2px}button,a{cursor:pointer;text-decoration:none;border:0;border-radius:18px;background:#fff9ef;padding:11px;color:inherit;font:inherit;white-space:nowrap}main{flex:1;min-height:0;position:relative}canvas{display:block;touch-action:none}footer{padding:12px 14px max(15px,env(safe-area-inset-bottom));background:#fffaf2;border-radius:25px 25px 0 0}nav{overflow:auto;padding:9px 0;scrollbar-width:none}nav button{background:#f7e7d9}footer>section:first-of-type{min-height:43px}section{justify-content:center;flex-wrap:wrap}section button{background:#f8e7da}.yes{background:#ce604e;color:white}input{width:min(40vw,240px);accent-color:#ce604e}#hint{text-align:center;font-size:13px;padding:5px}dialog{max-width:94%;border:0;border-radius:22px}dialog img{width:100%;max-height:70vh;object-fit:contain}dialog::backdrop{background:#36221e88}</style>
-<header><b>花屿小屋<small>3D · 向阳客厅</small></b><button onclick="night()">昼夜</button><button onclick="reset()">复位</button><a href="./">经典版</a></header><main></main><footer><div id="hint">拖动家具摆放 · 滑动空白处转视角 · 双指缩放</div><section></section><nav></nav><section><button onclick="undo()">撤销</button><button onclick="list()">房间清单</button><button onclick="photo()">拍照</button></section></footer><dialog></dialog><script src="home3.js"></script></html>
-
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>花屿小屋 · 3D</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse, #fff8df, #f9d9c7);
+      font: 15px system-ui;
+      color: #593e36;
+    }
+    header,
+    nav,
+    section {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    header {
+      padding: 12px 104px 12px 14px;
+      flex-wrap: wrap;
+    }
+    b {
+      font-size: 21px;
+      margin-right: auto;
+    }
+    .back {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      z-index: 10;
+      background: #ce604e;
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 14px;
+      box-shadow: 0 3px 9px #ce604e66;
+    }
+    small {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+    button,
+    a {
+      cursor: pointer;
+      text-decoration: none;
+      border: 0;
+      border-radius: 18px;
+      background: #fff9ef;
+      padding: 11px;
+      color: inherit;
+      font: inherit;
+      white-space: nowrap;
+    }
+    main {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+    }
+    footer {
+      padding: 12px 14px max(15px, env(safe-area-inset-bottom));
+      background: #fffaf2;
+      border-radius: 25px 25px 0 0;
+    }
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 9px 0;
+    }
+    nav button {
+      background: #f7e7d9;
+      padding: 8px 11px;
+    }
+    footer > section:first-of-type {
+      min-height: 43px;
+    }
+    section {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    section button {
+      background: #f8e7da;
+    }
+    .yes {
+      background: #ce604e;
+      color: white;
+    }
+    input {
+      width: min(40vw, 240px);
+      accent-color: #ce604e;
+    }
+    .slider {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #8a6553;
+    }
+    .slider input {
+      width: min(30vw, 180px);
+    }
+    #hint {
+      text-align: center;
+      font-size: 13px;
+      padding: 5px;
+    }
+    dialog {
+      max-width: 94%;
+      border: 0;
+      border-radius: 22px;
+    }
+    dialog img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+    }
+    dialog::backdrop {
+      background: #36221e88;
+    }
+  </style>
+  <a class="back" href="./">← 返回</a>
+  <header>
+    <b>花屿小屋<small>3D · 向阳客厅</small></b
+    ><button onclick="night()">昼夜</button
+    ><button onclick="reset()">复位</button>
+  </header>
+  <main></main>
+  <footer>
+    <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
+    <section></section>
+    <nav></nav>
+    <section>
+      <button onclick="undo()">撤销</button
+      ><button onclick="list()">房间清单</button
+      ><button onclick="photo()">拍照</button>
+    </section>
+  </footer>
+  <dialog></dialog>
+  <script src="home3.js"></script>
+</html>
