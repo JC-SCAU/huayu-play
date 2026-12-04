@@ -205,6 +205,35 @@
     .paint-title { display:block; font-size:14px; color:#794c40; }
     .paint-help { display:block; font-size:11px; color:#9a7868; }
     footer.editing nav, footer.editing article, footer.editing > section, footer.editing #hint { display:none; }
+    button:disabled { opacity:.38; cursor:default; }
+    button:focus-visible, input:focus-visible { outline:2px solid #a34d41; outline-offset:2px; }
+    #catalog-controls { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:4px 0; }
+    #furniture-search { flex:1 1 130px; min-width:0; width:auto; border:1px solid #ead4c5; border-radius:14px; background:#fffdf8; padding:9px 12px; font:inherit; font-size:13px; color:inherit; }
+    .catalog-filters { display:flex; gap:3px; }
+    .catalog-filters button { padding:9px 8px; font-size:12px; background:#f7e7d9; }
+    .catalog-filters button[aria-pressed="true"] { background:#ce604e; color:white; }
+    #catalog-count { font-size:11px; color:#947363; }
+    article button { height:94px; width:74px; flex-basis:74px; position:relative; }
+    article button.locked { background:#eee6df; }
+    .item-status { font-size:10px; color:#976851; line-height:15px; }
+    .owned .item-status { color:#687e50; }
+    .catalog-empty { font-size:12px; color:#947363; min-height:68px; white-space:normal; display:flex; align-items:center; }
+    footer.editing #catalog-controls { display:none; }
+    .room-list { display:grid; gap:7px; max-height:50dvh; overflow:auto; }
+    .room-list button { display:flex; align-items:center; text-align:left; gap:12px; background:#fff4e7; }
+    .room-list img { width:52px; height:52px; object-fit:contain; }
+    .room-list button span:nth-child(2) { flex:1; }
+    .room-list small { letter-spacing:0; color:#947363; margin-top:4px; }
+    @media (max-height:740px) {
+      header { padding:8px 12px; gap:4px; }
+      header button { padding:8px 10px; font-size:13px; }
+      footer { padding:6px 12px max(8px, env(safe-area-inset-bottom)); }
+      #hint { font-size:11px; padding:2px; }
+      article button { height:82px; }
+      article img { height:42px; }
+      footer > section button { padding:8px 10px; font-size:13px; }
+      #furniture-search { flex-basis:100px; }
+    }
     .ver {
       position: fixed;
       left: 10px;
@@ -218,7 +247,7 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.12.0</span>
+  <span class="ver">花屿小屋 3D · v1.15.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button id="money" onclick="tasks()">✿ 160</button
@@ -232,10 +261,16 @@
   <footer>
     <div id="paint" hidden></div>
     <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
-    <nav></nav>
+    <div id="catalog-controls">
+      <input id="furniture-search" type="search" aria-label="搜索家具" placeholder="找一件喜欢的家具" maxlength="40" oninput="renderCatalog()">
+      <div class="catalog-filters" role="group" aria-label="收藏筛选"><button data-filter="all" aria-pressed="true" onclick="filterCatalog('all')">全部</button><button data-filter="owned" aria-pressed="false" onclick="filterCatalog('owned')">已收藏</button><button data-filter="locked" aria-pressed="false" onclick="filterCatalog('locked')">待解锁</button></div>
+      <span id="catalog-count" aria-live="polite"></span>
+    </div>
+    <nav aria-label="家具分类"></nav>
     <article></article>
     <section>
-      <button onclick="undo()">撤销</button
+      <button id="undo" onclick="undo()" disabled>撤销</button
+      ><button id="redo" onclick="redo()" disabled>重做</button
       ><button onclick="list()">房间清单</button
       ><button onclick="photo()">拍照</button>
     </section>
