@@ -188,15 +188,57 @@
       padding: 4px;
     }
     dialog {
-      max-width: 94%;
-      border: 0;
-      border-radius: 22px;
+      width:min(440px,calc(100vw - 28px)); max-width:none;
+      max-height: min(84dvh,760px); padding:0; border:1px solid #fff4e6;
+      border-radius:26px; background:#fffaf3; color:#593e36;
+      box-shadow:0 24px 90px #472c3b45; overflow:hidden;
     }
-    dialog img {
-      width: 100%;
-      max-height: 70vh;
-      object-fit: contain;
+    dialog[open] { display:flex; flex-direction:column; animation:modal-in .18s ease-out; }
+    dialog::backdrop { background:#3c2b354f; backdrop-filter:blur(5px); }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0; padding:22px 22px 16px; border-bottom:1px solid #f0e0d3; }
+    .modal-eyebrow { color:#a28070; font-size:10px; letter-spacing:1.5px; }
+    .modal-head h2 { font-size:21px; line-height:1.35; margin:5px 0 0; }
+    .modal-x { width:40px; height:40px; padding:0; flex-shrink:0; border-radius:50%; font-size:25px; background:#f4e7dc; }
+    .modal-body { overflow:auto; overscroll-behavior:contain; min-height:0; padding:18px 22px; scrollbar-width:thin; scrollbar-color:#d8b7a7 transparent; }
+    .modal-body p { font-size:13px; line-height:1.7; color:#947363; margin:0 0 14px; }
+    .modal-body h3 { font-size:14px; margin:22px 0 12px; }
+    .modal-notice { display:none; flex-shrink:0; padding:10px 22px; background:#eaf0df; color:#637544; font-size:13px; }
+    .modal-notice.show { display:block; }
+    .modal-foot { display:flex; gap:9px; flex-shrink:0; padding:14px 22px max(16px,env(safe-area-inset-bottom)); border-top:1px solid #f0e0d3; background:#fffaf3; }
+    .modal-foot button { flex:1; min-height:44px; font-size:14px; }
+    .modal-foot .yes { background:#bd604f; color:white; flex:2; font-weight:600; }
+    .modal-dismiss { background:#f1e6dc; }
+    dialog button { min-height:44px; transition:background .12s,transform .12s; }
+    dialog button:active:not(:disabled) { transform:scale(.97); }
+    .modal-body .row { display:flex; align-items:center; gap:12px; border:1px solid #efdfd1; background:#fffdf8; border-radius:17px; padding:14px; margin-bottom:9px; }
+    .row > div { flex:1; min-width:0; }
+    dialog .row b { display:block; font-size:14px; line-height:1.5; margin:0; }
+    dialog .row small { font-size:11px; letter-spacing:0; line-height:1.7; color:#9b7c6b; margin-top:4px; }
+    .row > button { flex-shrink:0; background:#bd604f; color:#fff; padding:10px 13px; font-size:12px; border-radius:13px; }
+    .row > button:disabled { background:#f1e8de; color:#9b8270; opacity:1; }
+    .balance-card { padding:18px; border-radius:18px; background:linear-gradient(120deg,#f5d8bd,#f7e5d5); margin-bottom:16px; }
+    .balance-card > span { display:block; font-size:12px; }
+    .balance-card strong { display:block; font-size:28px; margin:4px 0; }
+    .balance-card small { letter-spacing:0; font-size:11px; color:#956b55; }
+    .theme-dot { display:inline-block; width:18px; height:18px; border-radius:50%; background:var(--theme); vertical-align:middle; margin-right:8px; box-shadow:inset 0 0 0 2px #fff8; }
+    .unlock-preview { display:grid; place-items:center; background:radial-gradient(ellipse,#f1dbc4,#f8eddf); border-radius:20px; margin-bottom:16px; }
+    .unlock-preview img { width:170px; height:170px; object-fit:contain; }
+    .modal-copy { text-align:center; }
+    .wallet-line { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:12px; padding:14px 0; border-top:1px dashed #e6d2c2; }
+    .wallet-line strong { color:#b3664d; }
+    .modal-body .insufficient { color:#b0644e; background:#f9eadd; padding:10px 12px; border-radius:12px; margin:0; }
+    dialog img { max-width:100%; object-fit:contain; }
+    .room-photo { display:block; width:100%; max-height:50dvh; border-radius:16px; margin-bottom:12px; }
+    #notice { position:fixed; top:max(18px,env(safe-area-inset-top)); left:50%; transform:translate(-50%,-10px); opacity:0; pointer-events:none; z-index:50; background:#674b40; color:#fff9ed; padding:12px 20px; border-radius:24px; font-size:13px; max-width:90vw; width:max-content; transition:opacity .2s,transform .2s; }
+    #notice.show { opacity:1; transform:translate(-50%,0); }
+    @keyframes modal-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:480px) {
+      dialog { width:100%; max-height:88dvh; margin:auto 0 0; border-radius:26px 26px 0 0; border-bottom:0; }
+      .modal-head { padding:18px 20px 14px; }
+      .modal-body { padding:16px 18px; }
+      .modal-foot { padding-left:18px; padding-right:18px; }
     }
+    @media (prefers-reduced-motion:reduce) { dialog[open] { animation:none; } dialog button,#notice { transition:none; } }
     .color-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:4px; max-height:min(25dvh,210px); overflow-y:auto; overscroll-behavior:contain; padding:4px 3px; margin:8px auto 4px; max-width:330px; scrollbar-width:thin; scrollbar-color:#d8b7a7 #f6e9df; }
     .color-tile { display:block; width:100%; aspect-ratio:1; min-width:0; padding:0; border:2px solid #fff; border-radius:5px; box-shadow:0 1px 3px #563b3026; cursor:pointer; }
     .color-tile.active { outline:2px solid #a34d41; outline-offset:1px; z-index:1; }
@@ -219,7 +261,7 @@
     .owned .item-status { color:#687e50; }
     .catalog-empty { font-size:12px; color:#947363; min-height:68px; white-space:normal; display:flex; align-items:center; }
     footer.editing #catalog-controls { display:none; }
-    .room-list { display:grid; gap:7px; max-height:50dvh; overflow:auto; }
+    .room-list { display:grid; gap:7px; max-height:none; }
     .room-list button { display:flex; align-items:center; text-align:left; gap:12px; background:#fff4e7; }
     .room-list img { width:52px; height:52px; object-fit:contain; }
     .room-list button span:nth-child(2) { flex:1; }
@@ -247,7 +289,7 @@
       user-select: none;
     }
   </style>
-  <span class="ver">花屿小屋 3D · v1.15.0</span>
+  <span class="ver">花屿小屋 3D · v1.16.0</span>
   <header>
     <b>花屿小屋<small>3D · 向阳客厅</small></b
     ><button id="money" onclick="tasks()">✿ 160</button
@@ -275,6 +317,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <dialog></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
 </html>
