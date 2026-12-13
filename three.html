@@ -228,7 +228,19 @@
     .wallet-line strong { color:#b3664d; }
     .modal-body .insufficient { color:#b0644e; background:#f9eadd; padding:10px 12px; border-radius:12px; margin:0; }
     dialog img { max-width:100%; object-fit:contain; }
-    .room-photo { display:block; width:100%; max-height:50dvh; border-radius:16px; margin-bottom:12px; }
+    .daily-link {background:#e2ecde;color:#385e49}
+    .card-brief {text-align:center;padding:15px 0 5px;border-radius:18px;background:linear-gradient(145deg,#f9e6d0,#f1d1b7);margin-bottom:14px}
+    .card-brief small {letter-spacing:.5px;margin-bottom:7px}
+    .card-brief img {width:37%;max-height:125px;object-fit:contain}
+    .card-check {font-size:13px;padding:11px 10px;background:#f6ecdf;border-radius:12px;margin-bottom:7px}
+    .album-link {background:none;color:#895443;padding:9px 0;font-size:13px}
+    .postcard {display:block;width:100%;max-height:46dvh;object-fit:contain;filter:drop-shadow(0 3px 6px #72442924);margin:0 auto 14px}
+    .card-strip {display:flex;gap:4px;margin-bottom:12px}
+    .card-strip button {padding:2px;border-radius:6px;width:14%;border:2px solid transparent}
+    .card-strip button[aria-pressed=true] {border-color:#b75c45}
+    .card-strip img {display:block;width:100%}
+    dialog[data-kind=proof] .modal-foot button {padding-inline:5px}
+    .room-photo { display:block;object-fit:contain; width:100%; max-height:50dvh; border-radius:16px; margin-bottom:12px; }
     #notice { position:fixed; top:max(18px,env(safe-area-inset-top)); left:50%; transform:translate(-50%,-10px); opacity:0; pointer-events:none; z-index:50; background:#674b40; color:#fff9ed; padding:12px 20px; border-radius:24px; font-size:13px; max-width:90vw; width:max-content; transition:opacity .2s,transform .2s; }
     #notice.show { opacity:1; transform:translate(-50%,0); }
     @keyframes modal-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
@@ -415,7 +427,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.25.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.26.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
