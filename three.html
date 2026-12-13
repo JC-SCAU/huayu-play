@@ -327,7 +327,8 @@
     #paint {border:0;box-shadow:none;padding:3px;margin-bottom:2px}
     .paint-close {position:absolute;right:0;top:0;padding:5px 10px;background:#f8e7da;font-size:12px}
     .paint-title {line-height:26px}
-    .pet-moves {display:flex;gap:6px;justify-content:center}
+    .pet-moves {display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+    .pet-moves button {padding:9px 12px;min-width:60px}
     .pet-moves button[aria-pressed=true] {background:#bc503e;color:white}
     .pet-moves button[aria-pressed=true]:before {content:"Ⅱ ";font-size:11px}
     body.viewing footer,body.viewing header {display:none}
@@ -364,7 +365,7 @@
       ><button onclick="list()">房间清单</button
       ><button onclick="photo()">拍照</button>
     </section>
-    <span class="ver">花屿小屋 3D · v1.22.0</span>
+    <span class="ver">花屿小屋 3D · v1.23.0</span>
   </footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
