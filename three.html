@@ -288,23 +288,71 @@
       pointer-events: none;
       user-select: none;
     }
+    body { background:radial-gradient(ellipse at 48% 44%,#fff6dc 0%,#f9dfce 64%,#edc8bb); }
+    body.night { background:radial-gradient(ellipse at 50% 46%,#c3b4c7,#716c92 78%,#504f73); }
+    header { padding:max(12px,env(safe-area-inset-top)) 14px 4px; flex-wrap:nowrap; gap:6px; }
+    header b { font-size:19px; white-space:nowrap; line-height:1.3; }
+    header small { font-weight:500; font-size:11px; letter-spacing:0; }
+    .night header b,.night header small {color:#fff4df}
+    header button,.scene-actions button { padding:9px 12px; background:#fffaf1ee; border:1px solid #ffffff99; box-shadow:0 3px 10px #89584710; font-size:13px; }
+    #money { color:#a04a32; font-weight:700; }
+    #quest {position:relative}
+    #quest.dot:after { content:""; position:absolute; width:7px; height:7px; border:2px solid #fff9ed; background:#e76a53; border-radius:50%; right:1px; top:0; }
+    .scene-actions { position:absolute; top:9px; right:12px; display:flex; gap:5px; z-index:2; }
+    .scene-actions button {font-size:12px;padding:8px 11px}
+    footer { position:relative; box-shadow:0 -8px 32px #754b3710; padding-top:7px; }
+    #hint {font-size:11px;color:#886657;padding:2px 0 4px}
+    #catalog-controls { flex-wrap:nowrap; }
+    #catalog-count {white-space:nowrap}
+    #furniture-search {flex:1 1 0;padding:8px 10px}
+    .catalog-filters {background:#f5e8de;padding:3px;border-radius:18px;gap:0}
+    .catalog-filters button {background:transparent;padding:6px 8px}
+    nav {justify-content:space-between;gap:3px}
+    nav button {background:transparent;padding:7px clamp(7px,2.7vw,14px);font-weight:600}
+    nav button.on {background:#f9ddd0;color:#a74232}
+    article {scroll-snap-type:x proximity}
+    article button {scroll-snap-align:start;background:linear-gradient(#f8eadd,#f8eee4);border:1px solid #eeded0}
+    article button.locked {background:#f2eeea}
+    article small {font-size:11px;font-weight:600}
+    footer>section {gap:6px;margin-top:3px}
+    footer>section button {font-size:13px;flex:1;padding:9px 5px}
+    footer>section button:last-child {background:#c45443;color:white}
+    .ver {position:static;display:block;font-size:9px;letter-spacing:0;text-align:center;line-height:1.2;margin-top:3px}
+    #tools {position:static;display:flex;align-items:center;gap:6px;padding:4px 0}
+    #tools button,#tools .slider {box-shadow:none;background:#f7e9dd}
+    #tools button {padding:9px 12px}
+    #tools .slider {flex:1 1 42%;min-width:110px}
+    #tools input {min-width:48px;width:0;flex:1}
+    #tools button.yes {font-size:13px;padding:10px 16px;box-shadow:none}
+    #paint {border:0;box-shadow:none;padding:3px;margin-bottom:2px}
+    .paint-close {position:absolute;right:0;top:0;padding:5px 10px;background:#f8e7da;font-size:12px}
+    .paint-title {line-height:26px}
+    .pet-moves {display:flex;gap:6px;justify-content:center}
+    .pet-moves button[aria-pressed=true] {background:#bc503e;color:white}
+    .pet-moves button[aria-pressed=true]:before {content:"Ⅱ ";font-size:11px}
+    body.viewing footer,body.viewing header {display:none}
+    body.viewing .scene-actions {top:max(12px,env(safe-area-inset-top))}
+    @media(max-width:365px){
+      header {padding-inline:9px;gap:4px}
+      header button {padding:9px 8px}
+      #catalog-count {display:none}
+      .catalog-filters button {padding:6px}
+      nav button {padding:7px}
+    }
   </style>
-  <span class="ver">花屿小屋 3D · v1.21.0</span>
   <header>
-    <b>花屿小屋<small>3D · 向阳客厅</small></b
+    <b>花屿小屋<small id="room-name"></small></b
     ><button id="money" onclick="tasks()">✿ 160</button
     ><button id="house" onclick="homes()">户型</button
-    ><button id="quest" onclick="tasks()">委托</button
-    ><button onclick="themeDialog()">配色</button
-    ><button onclick="night()">昼夜</button
-    ><button onclick="reset()">复位</button>
+    ><button id="quest" onclick="tasks()">委托</button>
   </header>
-  <main><section id="tools"></section></main>
+  <main><div class="scene-actions"><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div></main>
   <footer>
     <div id="paint" hidden></div>
+    <div id="tools"></div>
     <div id="hint">点选家具 · 拖动摆放 · 空白处转视角 · 双指缩放</div>
     <div id="catalog-controls">
-      <input id="furniture-search" type="search" aria-label="搜索家具" placeholder="找一件喜欢的家具" maxlength="40" oninput="renderCatalog()">
+      <input id="furniture-search" type="search" aria-label="搜索家具" placeholder="搜索家具" maxlength="40" oninput="renderCatalog()">
       <div class="catalog-filters" role="group" aria-label="收藏筛选"><button data-filter="all" aria-pressed="true" onclick="filterCatalog('all')">全部</button><button data-filter="owned" aria-pressed="false" onclick="filterCatalog('owned')">已收藏</button><button data-filter="locked" aria-pressed="false" onclick="filterCatalog('locked')">待解锁</button></div>
       <span id="catalog-count" aria-live="polite"></span>
     </div>
@@ -316,6 +364,7 @@
       ><button onclick="list()">房间清单</button
       ><button onclick="photo()">拍照</button>
     </section>
+    <span class="ver">花屿小屋 3D · v1.22.0</span>
   </footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
