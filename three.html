@@ -397,6 +397,33 @@
     .layout-photo {display:block;width:100%;max-height:39dvh;object-fit:contain;background:radial-gradient(#fff7df,#f3dbc7);border-radius:18px;margin-bottom:12px}
     .layout-cost {font-size:13px;line-height:1.8;background:#f8ecdc;border-radius:14px;padding:10px 14px}
     @media(max-width:350px){.scene-actions button {padding:8px}#try-layout {left:7px;padding:9px}}
+    #open-home {background:#94513e;color:white;border:0;font-weight:600}
+    #home-view {display:none}
+    body.whole #home-view {display:block;position:absolute;inset:0;z-index:7;overflow:hidden}
+    body.whole :is(header,footer,.scene-actions,#room-bar,#try-layout,#spacing,.footnote) {display:none!important}
+    #home-pad,#home-pins {position:absolute;inset:0;touch-action:none}
+    #home-pins {pointer-events:none}
+    #home-pins button {pointer-events:auto;position:absolute;transform:translate(-50%,-50%);font-size:11px;padding:5px 9px;background:#fffbf1ed;color:#663f31;box-shadow:0 2px 8px #63372030}
+    #home-pins button[aria-pressed=true] {background:#a94f38;color:white}
+    .home-nav,.home-bottom {position:absolute;left:50%;transform:translateX(-50%);width:min(94%,520px);display:flex;align-items:center;gap:6px}
+    .home-nav {top:max(12px,env(safe-area-inset-top))}
+    .home-nav b {font-size:17px;white-space:nowrap}
+    .night .home-nav b {color:white}
+    .home-nav button,.home-zoom button {padding:10px;font-size:12px;box-shadow:0 3px 10px #63372010}
+    .home-bottom {bottom:max(12px,env(safe-area-inset-bottom));background:#fffaf2f5;border:1px solid #fffefa;padding:12px 14px;border-radius:22px;box-shadow:0 6px 24px #8842231c;justify-content:space-between}
+    .home-bottom b {font-size:16px}
+    .home-bottom small {margin-top:4px;letter-spacing:0;color:#986c54}
+    #home-move {background:#efe5d5;font-size:13px;padding:12px}
+    .home-bottom>div {flex:1}
+    body.whole #notice {top:60px}
+    body.viewing #open-home {display:none}
+    #home-enter {background:#b85541;color:white;font-size:13px;padding:12px 19px}
+    .home-zoom {display:flex;gap:4px;position:absolute;bottom:max(99px,calc(86px + env(safe-area-inset-bottom)));right:4%}
+    #home-labels[aria-pressed=false] {background:#815443;color:white}
+    .home-zoom button {min-width:36px;padding:7px 10px;font-size:14px}
+    @media(max-width:360px){.home-nav button{padding:9px 7px}.scene-actions{gap:3px;right:6px}.scene-actions button{padding:8px 6px}}
+    #try-layout:not([hidden]) {top:51px}
+    @media(max-height:680px){.home-zoom{bottom:88px}.home-bottom{padding:9px 12px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -404,7 +431,12 @@
     ><button id="house" onclick="homes()">户型图</button
     ><button id="quest" onclick="tasks()">委托</button>
   </header>
-  <main><div class="scene-actions"><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
+  <main><div id="home-view">
+    <div id="home-pad"></div><div id="home-pins"></div>
+    <div class="home-nav"><b>我的整屋</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
+    <div class="home-zoom"><button id="home-labels" aria-pressed="true">房名</button><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
+    <div class="home-bottom"><div><b id="home-focus"></b><small id="home-detail"></small></div><button id="home-move">搬家</button><button id="home-enter">进入布置</button></div>
+  </div><div class="scene-actions"><button id="open-home">整屋</button><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
     <div id="spacing" hidden></div>
     <button id="try-layout" hidden onclick="tryLayout()">试摆方案</button>
     <div id="room-bar" role="group" aria-label="切换房间"></div>
@@ -427,7 +459,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.26.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.27.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
