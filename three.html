@@ -380,8 +380,9 @@
     .unit.here .unit-count {background:#527860;color:white}
     .unit svg,.unit img {position:absolute;height:78%;width:57%;right:3%;bottom:3%;object-fit:contain}
     .unit img {opacity:.61;filter:saturate(.7)}
-    .unit[data-room="1"]:after,.unit[data-room="3"]:after,.unit[data-room="0"]:after,.unit[data-room="0"]:before {content:"";position:absolute;z-index:3;height:6px;bottom:-5px;width:21%;left:41%;background:#ffefd4;border-inline:2px solid #946950}
-    .unit[data-room="0"]:before {left:auto;right:-5px;width:6px;bottom:37%;height:26%;border:0;border-block:2px solid #946950}
+    .unit.south:after,.unit.east:before,.garden.south:after,.garden.east:before {content:"";position:absolute;z-index:3;height:6px;bottom:-5px;width:21%;left:41%;background:#ffefd4;border-inline:2px solid #946950}
+    .unit.east:before,.garden.east:before {left:auto;right:-5px;width:6px;bottom:37%;height:26%;border:0;border-block:2px solid #946950}
+    .floorplan .garden {overflow:visible}
     .garden {grid-area:garden;background:radial-gradient(circle at 28% 42%,#fff9dd 0 2px,transparent 3px),#dae3c5;background-size:18px 18px;position:relative;border-radius:6px;overflow:hidden}
     .garden i {position:absolute;width:38px;height:38px;border-radius:50%;left:15%;top:14%;background:#9ab27a;box-shadow:inset -6px -6px #708f5e55,0 3px #62785440}
     .garden i+i {left:32%;top:31%;background:#b3c88a;transform:scale(.8)}
@@ -430,6 +431,24 @@
     @media(max-width:360px){.home-nav button{padding:9px 7px}.scene-actions{gap:3px;right:6px}.scene-actions button{padding:8px 6px}}
     #try-layout:not([hidden]) {top:51px}
     @media(max-height:680px){.home-zoom{bottom:88px}.home-bottom{padding:9px 12px}}
+    body[data-weather="1"] {background:radial-gradient(ellipse at 50% 50%,#ffdfb3,#f4b298 64%,#d497a5)}
+    body[data-weather="2"] {background:radial-gradient(ellipse at 50% 50%,#ebeee7,#c4d1d9 65%,#9eb1be)}
+    .estates {display:flex;gap:4px;background:#f0e3d6;border-radius:15px;padding:4px;margin-top:10px}
+    .estates button {flex:1;font-size:12px;padding:9px 2px;background:transparent;color:#835f4a}
+    .estates [aria-pressed=true] {background:#fffdf5;color:#a04834;font-weight:600;box-shadow:0 1px 4px #895e4120}
+    .floorplan.wide-plan {background:#d7bba4}
+    .wide-plan .unit-label {font-size:11px;left:4px}
+    .wide-plan .unit-count {font-size:10px;left:4px}
+    .wide-plan .garden em {font-size:10px;right:4px}
+    .wide-plan .unit .blueprint {max-width:75%}
+    #vista-preview {width:100%;height:auto;max-height:29dvh;object-fit:contain;position:sticky;top:0;z-index:2;background:#fff8ee;border-radius:16px;box-shadow:inset 0 0 0 1px #62391714}
+    .vista-choices {display:flex;gap:6px;flex-wrap:wrap}
+    .vista-choices button {padding:9px 8px;border-radius:12px;font-size:12px;background:#f3e9dd}
+    .vista-choices [aria-pressed=true] {color:white;background:#9e503d}
+    dialog[data-kind=vista] h3 {margin:13px 0 7px;font-size:13px}
+    body.viewing #window-view {display:none}
+    @media(max-width:385px){.scene-actions {gap:4px;right:7px}.scene-actions button{padding:8px}}
+    @media(max-width:335px){.scene-actions button{padding:8px 6px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -443,7 +462,7 @@
     <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
     <div class="home-zoom"><button id="home-labels" aria-pressed="true">房名</button><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
     <div class="home-bottom"><div><b id="home-focus"></b><small id="home-detail"></small></div><button id="home-move">搬家</button><button id="home-enter">进入布置</button></div>
-  </div><div class="scene-actions"><button id="open-home">整屋</button><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
+  </div><div class="scene-actions"><button id="open-home">整屋</button><button onclick="themeDialog()">配色</button><button id="window-view" onclick="windowDialog()">窗景</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
     <div id="spacing" hidden></div>
     <button id="try-layout" hidden onclick="tryLayout()">试摆方案</button>
     <div id="room-bar" role="group" aria-label="切换房间"></div>
@@ -466,7 +485,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.28.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.29.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
