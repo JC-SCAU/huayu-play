@@ -407,6 +407,12 @@
     #home-pins button[aria-pressed=true] {background:#a94f38;color:white}
     .home-nav,.home-bottom {position:absolute;left:50%;transform:translateX(-50%);width:min(94%,520px);display:flex;align-items:center;gap:6px}
     .home-nav {top:max(12px,env(safe-area-inset-top))}
+    .home-camera {position:absolute;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 46px);display:flex;align-items:center;gap:8px;white-space:nowrap}
+    #home-orbit:not([hidden]) {display:flex;align-items:center;gap:4px}
+    #home-orbit button {padding:8px 11px;font-size:13px;color:#864432;font-weight:600;box-shadow:0 2px 8px #84502b0f}
+    #home-help {font-size:11px;letter-spacing:0;color:#795244}
+    .night #home-help {color:#fff4dc}
+    @media(max-width:365px){#home-orbit button{padding:8px}#home-help{font-size:10px}}
     .home-nav b {font-size:17px;white-space:nowrap}
     .night .home-nav b {color:white}
     .home-nav button,.home-zoom button {padding:10px;font-size:12px;box-shadow:0 3px 10px #63372010}
@@ -433,7 +439,8 @@
   </header>
   <main><div id="home-view">
     <div id="home-pad"></div><div id="home-pins"></div>
-    <div class="home-nav"><b>我的整屋</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
+    <div class="home-nav"><b>整屋 3D</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
+    <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
     <div class="home-zoom"><button id="home-labels" aria-pressed="true">房名</button><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
     <div class="home-bottom"><div><b id="home-focus"></b><small id="home-detail"></small></div><button id="home-move">搬家</button><button id="home-enter">进入布置</button></div>
   </div><div class="scene-actions"><button id="open-home">整屋</button><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
@@ -459,7 +466,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.27.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.28.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
