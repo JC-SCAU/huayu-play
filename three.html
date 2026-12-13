@@ -340,14 +340,53 @@
       .catalog-filters button {padding:6px}
       nav button {padding:7px}
     }
+    #room-bar:not([hidden]) {display:flex;align-items:center;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:2;background:#fffaf2ef;border:1px solid #fffcf5;border-radius:25px;box-shadow:0 4px 14px #70472b1a}
+    #room-bar button {padding:0 14px;height:37px;background:transparent;font-size:12px;font-weight:600;color:#945142}
+    #room-bar button[aria-label] {font-size:24px;line-height:1;min-width:40px}
+    #room-bar span {font-size:10px;color:#997968;margin-left:5px}
+    body.viewing #room-bar:not([hidden]) {display:none}
+    #tools .move-room {background:#e3ecdb;color:#476348;font-weight:600}
+    dialog[data-kind=plan] .modal-body {padding:12px 18px 14px}
+    .plan-meta,.room-detail {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#866552}
+    .plan-meta span:last-child {color:#a44e39;font-weight:650}
+    .floorplan {display:grid;grid-template-areas:"bed study" "living kitchen" "tea garden";grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:5px;padding:6px;margin:12px 0;background:#ae866c;border-radius:17px;height:clamp(255px,41dvh,363px)}
+    .floorplan .unit {position:relative;isolation:isolate;display:block;min-width:0;border-radius:6px;padding:0;background:var(--tile);border:0;white-space:nowrap;overflow:visible;text-align:left}
+    .unit.built {background:repeating-linear-gradient(0deg,#ffffff38 0 1px,transparent 1px 10px),var(--tile)}
+    .unit.planned {background:repeating-linear-gradient(135deg,#f8f1e7 0 6px,#f0e7db 6px 7px);color:#8a7467}
+    .unit.focus-room {box-shadow:inset 0 0 0 2.5px #c95a44}
+    .unit-label,.unit-count {position:absolute;z-index:1;left:9px;font-size:13px;font-weight:650;top:9px}
+    .unit-count {top:auto;bottom:8px;font-weight:500;font-size:10px;background:#fffaf1de;color:#805d4b;padding:3px 6px;border-radius:6px}
+    .unit.here .unit-count {background:#527860;color:white}
+    .unit svg,.unit img {position:absolute;height:78%;width:57%;right:3%;bottom:3%;object-fit:contain}
+    .unit img {opacity:.61;filter:saturate(.7)}
+    .unit[data-room="1"]:after,.unit[data-room="3"]:after,.unit[data-room="0"]:after,.unit[data-room="0"]:before {content:"";position:absolute;z-index:3;height:6px;bottom:-5px;width:21%;left:41%;background:#ffefd4;border-inline:2px solid #946950}
+    .unit[data-room="0"]:before {left:auto;right:-5px;width:6px;bottom:37%;height:26%;border:0;border-block:2px solid #946950}
+    .garden {grid-area:garden;background:radial-gradient(circle at 28% 42%,#fff9dd 0 2px,transparent 3px),#dae3c5;background-size:18px 18px;position:relative;border-radius:6px;overflow:hidden}
+    .garden i {position:absolute;width:38px;height:38px;border-radius:50%;left:15%;top:14%;background:#9ab27a;box-shadow:inset -6px -6px #708f5e55,0 3px #62785440}
+    .garden i+i {left:32%;top:31%;background:#b3c88a;transform:scale(.8)}
+    .garden i+i+i {left:6%;top:44%;transform:scale(.64)}
+    .garden em {position:absolute;bottom:12px;right:12px;font-size:12px;color:#677852;font-style:normal;letter-spacing:2px}
+    .room-detail {align-items:flex-start;line-height:1.6}
+    .room-detail strong {white-space:nowrap;font-size:15px;color:#613b2c}
+    .room-detail span {text-align:right}
+    .room-goal {width:100%;background:#f6e9dc;font-size:13px;margin-top:10px}
+    @media(max-height:730px){#room-bar:not([hidden]){bottom:3px}#room-bar button{height:32px}.floorplan{height:245px}.unit-label{font-size:12px}}
+    #try-layout {position:absolute;z-index:2;left:13px;top:9px;color:#fffaf2;background:#aa5543;padding:9px 13px;font-size:12px;box-shadow:0 4px 12px #87402b26}
+    body.viewing #try-layout {display:none}
+    .layout-photo {display:block;width:100%;max-height:39dvh;object-fit:contain;background:radial-gradient(#fff7df,#f3dbc7);border-radius:18px;margin-bottom:12px}
+    .layout-cost {font-size:13px;line-height:1.8;background:#f8ecdc;border-radius:14px;padding:10px 14px}
+    @media(max-width:350px){.scene-actions button {padding:8px}#try-layout {left:7px;padding:9px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
     ><button id="money" onclick="tasks()">✿ 160</button
-    ><button id="house" onclick="homes()">户型</button
+    ><button id="house" onclick="homes()">户型图</button
     ><button id="quest" onclick="tasks()">委托</button>
   </header>
-  <main><div class="scene-actions"><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div></main>
+  <main><div class="scene-actions"><button onclick="themeDialog()">配色</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
+    <button id="try-layout" hidden onclick="tryLayout()">试摆方案</button>
+    <div id="room-bar" role="group" aria-label="切换房间"></div>
+  </main>
   <footer>
     <div id="paint" hidden></div>
     <div id="tools"></div>
@@ -365,7 +404,7 @@
       ><button onclick="list()">房间清单</button
       ><button onclick="photo()">拍照</button>
     </section>
-    <span class="ver">花屿小屋 3D · v1.23.1</span>
+    <span class="ver">花屿小屋 3D · v1.24.0</span>
   </footer>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
