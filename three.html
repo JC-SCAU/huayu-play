@@ -486,6 +486,32 @@
     .studio-link {background:#476f60;color:white}
     .job-result+.room-photo {background:#fae6cf}
     @media(max-width:360px){#studio,#journal {font-size:11px;padding-inline:1px}.job img{width:46px;height:46px}.job {gap:7px;padding:9px}.job-items small{font-size:10px}}
+    #room-bar #garden-go {background:#e1ecd9;color:#3f6b50;padding:0 12px}
+    .garden {border-radius:6px;min-width:0}
+    #garden-panel {display:none}
+    .gardening #garden-panel {display:block}
+    .gardening :is(.home-nav,.home-bottom,.home-camera,.home-zoom) {display:none}
+    .gardening .home-zoom {display:flex}
+    .gardening .home-zoom :is(#home-labels,#home-undo,#home-garden) {display:none}
+    .gardening #home-pins button {background:#fff9e9;color:#5d452b;font-weight:600;padding:6px 10px}
+    .gardening #home-pins .ripe {background:#ffdb90}
+    .gardening #home-pins button[aria-pressed=true] {color:white;background:#477457;box-shadow:0 0 0 2px #fff7e4}
+    #garden-panel .home-nav,#garden-panel .home-bottom {display:flex}
+    .gardening:not(.night) {background:radial-gradient(ellipse at 50% 46%,#fff6cf,#e3edcf 55%,#bcd7b8)}
+    #garden-panel .home-nav b {color:#365a43}
+    .night #garden-panel .home-nav b {color:#fff8e7}
+    #garden-panel .home-nav button,#home-garden {color:#456449}
+    #tend {background:#427556;color:white;font-size:14px;padding:13px 20px}
+    .seed-list {display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    #garden-summary {position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);width:max-content;font-size:12px;color:#516441;background:#fffdf1db;border-radius:22px;padding:9px 14px}
+    .seed-tag {position:absolute;top:6px;right:6px;color:#fff;background:#52775e;font-size:10px;border-radius:14px;padding:3px 6px}
+    .seed-list button {position:relative;padding:13px 6px;background:#f4ecdb;color:#65472e}
+    .seed-list b {font-size:14px;display:block}
+    .seed-list small {margin-top:3px;letter-spacing:0;color:#815f46}
+    .seed-list img {height:82px;width:100%;object-fit:contain}
+    .floret {display:inline-grid;place-items:center;position:relative;font:52px/1.2 system-ui;color:var(--flower);filter:drop-shadow(0 2px 2px #89532935)}
+    .floret:after {content:"";width:14px;height:14px;border-radius:50%;background:var(--heart);position:absolute}
+    @media(max-width:355px){#room-bar button{padding-inline:8px}#room-bar button[aria-label]{min-width:32px}#garden-panel .home-nav {gap:3px}#garden-panel .home-nav b{font-size:15px}#garden-note{font-size:10px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -498,7 +524,11 @@
     <div id="home-pad"></div><div id="home-pins"></div>
     <div class="home-nav"><b>整屋 3D</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
     <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
-    <div class="home-zoom"><button id="home-labels" aria-pressed="true">房名</button><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
+    <div id="garden-panel">
+      <div class="home-nav"><b>花屿小园</b><button id="garden-order">花店订单</button><button id="garden-stock">花篮</button><button id="garden-return">返回</button></div>
+      <div id="garden-summary"></div><div class="home-bottom"><div><b id="garden-title"></b><small id="garden-note"></small></div><button id="tend">播种</button></div>
+    </div>
+    <div class="home-zoom"><button id="home-garden">✿ 花园</button><button id="home-labels" aria-pressed="true">房名</button><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
     <div class="home-bottom"><div><b id="home-focus"></b><small id="home-detail"></small></div><button id="home-move">搬家</button><button id="home-enter">进入布置</button></div>
   </div><div class="scene-actions"><button id="open-home">整屋</button><button onclick="themeDialog()">配色</button><button id="window-view" onclick="windowDialog()">窗景</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
     <div id="spacing" hidden></div>
@@ -523,7 +553,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.30.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.31.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
