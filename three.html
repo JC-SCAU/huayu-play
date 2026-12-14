@@ -449,6 +449,43 @@
     body.viewing #window-view {display:none}
     @media(max-width:385px){.scene-actions {gap:4px;right:7px}.scene-actions button{padding:8px}}
     @media(max-width:335px){.scene-actions button{padding:8px 6px}}
+    #studio {background:transparent;padding:5px 3px;color:#476f60;font-size:12px;font-weight:650}
+    #job-bar {display:none}
+    body.working:not(.viewing) #job-bar {display:flex;align-items:center;justify-content:space-between;padding:max(10px,env(safe-area-inset-top)) 12px 4px;gap:6px}
+    body.working :is(header,#open-home,#room-bar,#try-layout,.move-room,.catalog-filters,#studio) {display:none!important}
+    body.working #job-bar button {font-size:12px;padding:10px 12px}
+    #job-status {background:#456f60;color:white}
+    #job-title {font-size:16px}
+    #job-cost {letter-spacing:0;text-align:center;font-weight:600}
+    #job-cost.over {color:#ad3922}
+    .night #job-bar>div,.night #job-cost {color:#fff7ec}
+    .studio-summary,.client-letter {padding:16px;background:linear-gradient(125deg,#e1eddf,#f2ead6);border-radius:17px;color:#3f6556;margin-bottom:12px}
+    .studio-summary b {font-size:16px}
+    .studio-summary strong,.client-letter span {float:right}
+    .studio-summary small {letter-spacing:0;color:#466555;margin-top:7px;font-weight:600}
+    .studio-summary progress {width:100%;accent-color:#54816b;height:10px;margin-top:10px}
+    .modal-body :is(.studio-summary,.client-letter) p {margin:6px 0 0;color:#526958;font-size:12px}
+    .job {display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px;margin-bottom:8px;background:#fffdf7;border:1px solid #efdfd1;border-radius:16px}
+    .job img {width:58px;height:58px;object-fit:contain;background:#f8ebdb;border-radius:13px}
+    .job b {font-size:14px;display:block}
+    .job small,.job-items small {letter-spacing:0;margin-top:4px;color:#866454}
+    .job-stars {margin-left:auto;text-align:right;color:#bb7437}
+    .job-items {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+    .job-items button {padding:8px 2px;background:#f5e9d9;border-radius:14px}
+    .job-items img {width:100%;height:56px;object-fit:contain}
+    .job-items small {font-size:11px}
+    dialog[data-kind=job] h3 {margin:12px 0 8px}
+    dialog[data-kind=job] .row {padding:10px 12px}
+    .job-result {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#97512c;font-size:14px}
+    .job-result strong {font-size:23px;color:#c48436}
+
+    .portfolio {display:flex;gap:6px;margin:0 0 12px}
+    .portfolio button {padding:3px;background:#fff4dc;border-radius:9px;width:19%;color:#a3612c}
+    .portfolio img {display:block;width:100%;border-radius:7px}
+    .portfolio small {letter-spacing:0;font-size:10px}
+    .studio-link {background:#476f60;color:white}
+    .job-result+.room-photo {background:#fae6cf}
+    @media(max-width:360px){#studio,#journal {font-size:11px;padding-inline:1px}.job img{width:46px;height:46px}.job {gap:7px;padding:9px}.job-items small{font-size:10px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -456,6 +493,7 @@
     ><button id="house" onclick="homes()">户型图</button
     ><button id="quest" onclick="tasks()">委托</button>
   </header>
+  <div id="job-bar"><button id="job-back">暂存退出</button><div><b id="job-title"></b><small id="job-cost"></small></div><button id="job-status"></button></div>
   <main><div id="home-view">
     <div id="home-pad"></div><div id="home-pins"></div>
     <div class="home-nav"><b>整屋 3D</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
@@ -485,7 +523,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.29.0</span><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.30.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
