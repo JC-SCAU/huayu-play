@@ -516,6 +516,13 @@
     #yard-choices small {display:block;font-size:10px;margin-top:4px;color:inherit;letter-spacing:0}
     #yard-editor button[aria-pressed=true],#yard-editor #yard-save {background:#477457;color:white}
     #yard-editor #yard-save:disabled {opacity:.45}
+    #yard-tools {display:none}
+    .patio-edit #yard-tools {display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#526545;margin:0 3px 5px 7px}
+    .patio-edit #home-pins {display:block}
+    .patio-edit #home-pins button {min-width:32px;height:32px;border:1px solid #fff}
+    #yard-editor #yard-turn {background:#e9efdc;padding:7px 12px}
+    #yard-editor button:disabled {opacity:.48}
+    @media(max-height:640px){.patio-edit #yard-editor button{padding-block:5px}.patio-edit #yard-tray{bottom:4px}}
     @media(max-height:680px){#yard-open{bottom:88px}}
     #tend {background:#427556;color:white;font-size:14px;padding:13px 20px}
     .seed-list {display:grid;grid-template-columns:1fr 1fr;gap:9px}
@@ -544,7 +551,7 @@
       <button id="yard-open">布置庭院</button>
       <div id="yard-editor">
         <div id="yard-head"><button id="yard-cancel">取消</button><span id="yard-hint"></span><button id="yard-save">保存</button></div>
-        <div id="yard-tray"><div id="yard-tabs"></div><div id="yard-choices"></div></div>
+        <div id="yard-tray"><div id="yard-tools"><span id="yard-lot"></span><button id="yard-turn">旋转 90°</button></div><div id="yard-tabs"></div><div id="yard-choices"></div></div>
       </div>
       <div class="home-nav"><b>花屿小园</b><button id="garden-order">花店订单</button><button id="garden-stock">花篮</button><button id="garden-return">返回</button></div>
       <div id="garden-summary"></div><div class="home-bottom"><div><b id="garden-title"></b><small id="garden-note"></small></div><button id="tend">播种</button></div>
@@ -574,7 +581,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.32.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.33.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
