@@ -501,6 +501,22 @@
     #garden-panel .home-nav b {color:#365a43}
     .night #garden-panel .home-nav b {color:#fff8e7}
     #garden-panel .home-nav button,#home-garden {color:#456449}
+    #yard-open {position:absolute;left:4%;bottom:max(99px,calc(86px + env(safe-area-inset-bottom)));padding:9px 15px;background:#477457;color:white;font-size:13px}
+    #yard-editor {display:none}
+    .yard-edit #garden-panel :is(.home-nav,.home-bottom,#garden-summary,#yard-open),.yard-edit #home-pins,.yard-edit .home-zoom {display:none}
+    .yard-edit #yard-editor {display:block;position:absolute;inset:0;pointer-events:none}
+    #yard-editor button {pointer-events:auto;font-size:13px;padding:9px 6px;color:#526545}
+    #yard-head,#yard-tabs,#yard-choices {display:flex;align-items:center;gap:5px}
+    #yard-head,#yard-tray {position:absolute;left:50%;transform:translateX(-50%);width:min(95%,460px);background:#fffaf1f5;border-radius:21px;padding:8px;box-shadow:0 5px 18px #55341a18}
+    #yard-head {top:max(10px,env(safe-area-inset-top));justify-content:space-between}
+    #yard-hint {font-size:12px;color:#526545}
+    #yard-tray {bottom:max(10px,env(safe-area-inset-bottom))}
+    #yard-tabs button,#yard-choices button {flex:1}
+    #yard-choices button {margin-top:6px;background:#f4ecdb;border-radius:14px;padding-inline:1px}
+    #yard-choices small {display:block;font-size:10px;margin-top:4px;color:inherit;letter-spacing:0}
+    #yard-editor button[aria-pressed=true],#yard-editor #yard-save {background:#477457;color:white}
+    #yard-editor #yard-save:disabled {opacity:.45}
+    @media(max-height:680px){#yard-open{bottom:88px}}
     #tend {background:#427556;color:white;font-size:14px;padding:13px 20px}
     .seed-list {display:grid;grid-template-columns:1fr 1fr;gap:9px}
     #garden-summary {position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);width:max-content;font-size:12px;color:#516441;background:#fffdf1db;border-radius:22px;padding:9px 14px}
@@ -525,6 +541,11 @@
     <div class="home-nav"><b>整屋 3D</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
     <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
     <div id="garden-panel">
+      <button id="yard-open">布置庭院</button>
+      <div id="yard-editor">
+        <div id="yard-head"><button id="yard-cancel">取消</button><span id="yard-hint"></span><button id="yard-save">保存</button></div>
+        <div id="yard-tray"><div id="yard-tabs"></div><div id="yard-choices"></div></div>
+      </div>
       <div class="home-nav"><b>花屿小园</b><button id="garden-order">花店订单</button><button id="garden-stock">花篮</button><button id="garden-return">返回</button></div>
       <div id="garden-summary"></div><div class="home-bottom"><div><b id="garden-title"></b><small id="garden-note"></small></div><button id="tend">播种</button></div>
     </div>
@@ -553,7 +574,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.31.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.32.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
