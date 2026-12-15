@@ -554,6 +554,38 @@
     #floral-tip {font-size:11px;color:#805f4c;text-align:center;margin:11px 0 2px}
     @media(max-height:690px){.floral-stage canvas{width:23dvh}.floral-stage span{display:none}}
 
+    .estates {display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+    .estates button:nth-child(n+4) {background:#ffffff50;color:#47705d}
+    .estates button[aria-pressed=true] {background:#fffdf5;color:#a04834}
+    .plan-levels,#storeys:not([hidden]) {display:flex;align-items:center;gap:4px}
+    .plan-levels {margin-top:10px;font-size:11px;color:#7f5e47}
+    .plan-levels span {flex:1}
+    #storeys {position:absolute;left:50%;transform:translateX(-50%);top:calc(max(12px,env(safe-area-inset-top)) + 88px);background:#fff9f0ed;border-radius:18px;padding:4px;white-space:nowrap;box-shadow:0 3px 9px #7956381c}
+    #storeys button,.plan-levels button {padding:8px 13px;background:#f1e6d9;color:#815942;font-size:12px;box-shadow:none}
+    #storeys [aria-pressed=true],.plan-levels [aria-pressed=true] {background:#507761;color:#fff}
+    .floorplan.real-plan {gap:4px;background:#ae8769;height:clamp(208px,32dvh,305px)}
+    .floorplan.real-plan .unit-label {font-size:12px;left:5px}
+    .floorplan.real-plan .unit-count {padding:3px;left:4px;font-size:10px}
+    .plan-core {grid-area:hall;display:flex;flex-direction:column;gap:4px;color:#644833;text-align:center;font-size:10px;min-width:0}
+    .plan-core span,.plan-core b {display:grid;place-items:center;background:#f6e3c8;flex:1;border-radius:4px}
+    .plan-core span:first-child {background:#c7e1db;flex:.58}
+    .plan-core .plan-stair {background:repeating-linear-gradient(#eac59f 0 6px,#bf956b 6px 7px);text-shadow:0 0 3px white;flex:1.45;padding:0;font-size:11px;border-radius:5px;color:#60402c}
+    .real-plan:not(.upstairs){margin-bottom:34px}
+    .plan-balcony{position:absolute;left:0;top:100%;width:62%;padding:4px 0 5px;background:#dce6cd;border:3px solid #ae8769;border-radius:0 0 8px 8px;font-size:10px;text-align:center;color:#506545}
+    .real-plan .unit-label{letter-spacing:0}
+    .estates button{grid-column:span 2}
+    .estates button:nth-child(n+4){grid-column:span 3}
+    .real-plan .plan-core {font-size:11px}
+    .real-plan .plan-core span{letter-spacing:0}
+    .real-plan.wide-plan .garden em {font-size:10px}
+    .real-plan .unit-count{white-space:nowrap}
+    .real-plan .unit .blueprint{max-width:73%}
+    .real-plan .unit svg,.real-plan .unit img {height:70%;width:77%}
+    .real-plan.upstairs {height:clamp(135px,23dvh,200px)}
+    .real-plan .unit[hidden],.real-plan .garden[hidden] {display:none}
+    @media(max-width:360px){.floorplan.real-plan .unit-label{font-size:10px}.plan-levels span{font-size:10px}}
+
+
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -564,6 +596,7 @@
   <div id="job-bar"><button id="job-back">暂存退出</button><div><b id="job-title"></b><small id="job-cost"></small></div><button id="job-status"></button></div>
   <main><div id="home-view">
     <div id="home-pad"></div><div id="home-pins"></div>
+    <div id="storeys" hidden><button data-floor="0">全屋</button><button data-floor="1">一楼</button><button data-floor="2">二楼</button></div>
     <div class="home-nav"><b>整屋 3D</b><button id="home-samples">显示样板</button><button id="home-angle">俯视</button><button id="home-exit">返回</button></div>
     <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
     <div id="garden-panel">
@@ -600,7 +633,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.37.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.38.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
