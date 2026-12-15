@@ -535,6 +535,25 @@
     .floret {display:inline-grid;place-items:center;position:relative;font:52px/1.2 system-ui;color:var(--flower);filter:drop-shadow(0 2px 2px #89532935)}
     .floret:after {content:"";width:14px;height:14px;border-radius:50%;background:var(--heart);position:absolute}
     @media(max-width:355px){#room-bar button{padding-inline:8px}#room-bar button[aria-label]{min-width:32px}#garden-panel .home-nav {gap:3px}#garden-panel .home-nav b{font-size:15px}#garden-note{font-size:10px}}
+    dialog[data-kind=floral] .modal-body {padding:12px 16px}
+    .floral-stage {position:relative;background:radial-gradient(ellipse at 50% 42%,#fffdf0,#f5e6cf);border-radius:20px;overflow:hidden}
+    .floral-stage canvas {display:block;width:min(100%,29dvh,260px);margin:auto;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 5px #77523926)}
+    .floral-stage span,.floral-stage button {position:absolute;font-size:11px;color:#845f48}
+    .floral-stage span {bottom:10px;left:12px}
+    #shuffle-stems {right:9px;top:9px;background:#fffaf3dc;padding:8px 10px}
+    .vessels,.stem-parts,.stem-picks {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+    .stem-picks {grid-template-columns:repeat(5,1fr);gap:4px}
+    dialog[data-kind=floral] :is(.vessels,.stem-parts,.stem-picks) button {font-size:12px;background:#f7eee2;color:#76513c;border:1px solid transparent;border-radius:13px;padding:9px 0;min-width:0;box-shadow:none}
+    dialog[data-kind=floral] .modal-body button[aria-pressed=true] {background:#ffebde;color:#9a4536;border-color:#ce816c}
+    dialog[data-kind=floral] .vessels button[aria-pressed=true] {color:white;background:#517664;border-color:#517664}
+    .stem-parts b,.stem-picks b,.stem-picks small {display:block;font-size:11px;margin-top:3px;letter-spacing:0}
+    .stem-picks .floret {font-size:34px}
+    .stem-picks .floret:after {height:9px;width:9px}
+    .stem-picks .locked .floret {filter:saturate(.55)}
+    .stem-picks small {font-size:10px;color:#8a6855}
+    #floral-tip {font-size:11px;color:#805f4c;text-align:center;margin:11px 0 2px}
+    @media(max-height:690px){.floral-stage canvas{width:23dvh}.floral-stage span{display:none}}
+
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -581,7 +600,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.36.2</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.37.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
