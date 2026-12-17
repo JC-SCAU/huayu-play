@@ -594,28 +594,52 @@
     body.whole:not(.gardening) .footnote {bottom:0;background:none;padding:0 16px max(6px,env(safe-area-inset-bottom))}
     body.whole.night .footnote :is(.ver,button){color:#fff1db}
     body.whole:not(.gardening) #home-view {--dock:calc(185px + max(6px,env(safe-area-inset-bottom)))}
-    #home-view>.home-nav {top:calc(54px + max(12px,env(safe-area-inset-top)));gap:6px}
-    #home-view>.home-nav button {padding:9px 12px;font-weight:550}
-    #home-garden {margin-left:auto;background:#eaf1df}
+    #home-view>.home-nav {top:calc(51px + max(12px,env(safe-area-inset-top)));gap:6px}
+    #home-view>.home-nav button {padding:0 10px;min-height:36px;font-weight:600;letter-spacing:0}
+    #home-view>.home-nav .view-options {margin-left:auto;display:flex;padding:3px;background:#fffaf2dc;border-radius:20px;box-shadow:0 2px 9px #86442512}
+    #home-view .view-options button {background:none;box-shadow:none;min-height:31px;padding:0 9px;color:#76513e}
+    #home-view .view-options button[aria-pressed=true]{background:#f3ded0;color:#863e2b}
+    #home-view .view-options button[aria-pressed=false]{color:#826551}
+    #home-view .view-options button:only-child{padding-inline:12px}
+    #home-garden {background:#e8f1db;color:#3c654c}
+    #home-inspiration:not([hidden]) {position:relative;display:inline-flex;align-items:center;gap:4px;color:#784314;background:linear-gradient(135deg,#fff2c3,#ffdca4);border:1px solid #fff5d7}
+    #home-inspiration svg{width:17px;height:17px;color:#b9641b;flex-shrink:0}
+    #home-inspiration.ready {background:#ab4d34;color:white;border-color:#ffdbb1}
+    #home-inspiration.ready svg {color:#ffe797}
+    #home-inspiration.ready:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#f7bd3a;border:2px solid #fff9e4;top:-2px;right:1px}
     #home-view #home-samples[aria-pressed=true]{background:#85543d;color:white}
     #home-view #storeys {top:calc(94px + max(12px,env(safe-area-inset-top)))}
     #home-view>.home-bottom {display:block;padding:12px 14px 14px;bottom:calc(34px + max(6px,env(safe-area-inset-bottom)));background:#fffaf1fa}
     .gardening #home-view>.home-bottom {display:none}
     #room-switcher {display:flex;gap:5px;padding-bottom:11px;border-bottom:1px solid #edddcb;margin-bottom:11px}
-    #room-switcher button {flex:1;min-width:0;border:1px solid transparent;padding:4px 2px 5px;background:#f7eee3;border-radius:13px;font-size:12px;line-height:1.4;color:#795440;display:flex;align-items:center;justify-content:center;gap:4px}
-    #room-switcher button[aria-pressed=true]{color:#a14130;background:#ffebde;border-color:#d99077;font-weight:650}
+    #room-switcher button {flex:1;min-width:0;min-height:44px;border:1px solid transparent;padding:4px 2px 5px;background:#f9f0e5;border-radius:13px;font-size:12px;line-height:1.4;color:#795440;display:flex;align-items:center;justify-content:center;gap:4px}
+    #room-switcher button[aria-pressed=true]{color:#963b26;background:#ffe6d6;border-color:#d88b6b;font-weight:700;box-shadow:0 2px 5px #b0643a12}
+    #room-switcher button[aria-pressed=true] img {filter:drop-shadow(0 2px 2px #ae553c32);transform:scale(1.12)}
     #room-switcher img {width:33px;height:33px;object-fit:contain}
     #room-switcher button.expand-room {color:#547055;border:1px dashed #9bae90;background:#edf1e4;font-weight:550}
     #room-switcher .expand-room span {font-size:19px;font-weight:400}
     .room-choice {display:flex;align-items:center;gap:7px}
     .room-choice>div {flex:1;min-width:0}
-    #home-detail {line-height:1.5}
+    #home-detail {line-height:1.5;color:#815f4d}
+    #home-focus {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
     #home-enter {display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:650;min-height:46px;padding:11px 16px;border-radius:16px;box-shadow:0 3px 7px #b6554126}
     #home-enter:not(:disabled):after {content:"›";font:21px/1 system-ui}
     #home-enter:disabled {opacity:.48}
     #home-move {padding:10px}
     body.whole:not(.gardening) .home-zoom,.home-camera {bottom:calc(var(--dock) + 8px);top:auto}
     body.whole:not(.gardening) .home-zoom {right:max(4%,calc(50% - 260px))}
+    body.whole:not(.gardening) :is(.home-zoom,#home-orbit) {background:#fffaf1ed;border-radius:20px;box-shadow:0 3px 12px #75452716;gap:0}
+    body.whole:not(.gardening) :is(.home-zoom,#home-orbit) button {padding:0 10px;min-height:37px;background:transparent;box-shadow:none;font-size:12px;font-weight:600}
+    body.whole:not(.gardening) #home-orbit button {min-width:58px}
+    body.whole:not(.gardening) #home-orbit button+button {position:relative}
+    #home-right:before {content:"";position:absolute;left:0;top:10px;height:17px;border-left:1px solid #ebd7c8}
+    body.whole:not(.gardening) :is(#home-plus,#home-minus) {font-size:18px;font-weight:500;min-width:39px}
+    body.whole:not(.gardening) #home-undo {background:#e4eddc;color:#3c654c}
+    body.whole:not(.gardening) #home-view button:not(#home-pins button):active {filter:brightness(.94)}
+    body.whole #home-view button:focus-visible {outline:3px solid #316e63;outline-offset:2px}
+    @media(prefers-reduced-motion:no-preference){
+      #room-switcher button,#room-switcher img {transition:background-color .15s,border-color .15s,transform .15s}
+    }
     .home-camera {left:max(4%,calc(50% - 260px));transform:none}
     #home-help {position:fixed;bottom:calc(var(--dock) + 50px);left:50%;transform:translateX(-50%);color:#835942}
     #home-pins button[aria-pressed=true]{box-shadow:0 0 0 2px #fff8ec,0 4px 10px #52220c40}
@@ -626,10 +650,34 @@
     #room-switcher:has(button:nth-child(4)) img {width:29px;height:29px}
     body.whole:not(.gardening) #home-view:has(#room-switcher button:nth-child(4)) {--dock:calc(200px + max(6px,env(safe-area-inset-bottom)))}
     @media(max-height:740px){#home-help{display:none}#home-view>.home-bottom{padding:9px 11px}#room-switcher{margin-bottom:7px;padding-bottom:7px}}
-    @media(max-width:365px){#home-view>.home-nav button{padding:9px}#home-enter{padding:9px;font-size:13px}#home-move{padding:9px 7px}#home-focus{font-size:14px}#room-switcher button{font-size:11px}}
+    @media(max-width:375px){
+      #home-view>.home-nav {gap:4px}
+      #home-view>.home-nav button {padding-inline:7px}
+      #home-view .view-options button {padding-inline:6px}
+      #home-enter{padding:9px;font-size:13px}#home-move{padding:9px 7px}#home-focus{font-size:14px}#room-switcher button{font-size:11px}
+      body.whole:not(.gardening) #home-orbit button{min-width:48px;padding-inline:6px}
+      body.whole:not(.gardening) .home-zoom button{padding-inline:7px}
+    }
+    @media(max-width:345px){
+      #home-inspiration svg {display:none}
+      #home-view>.home-nav button {font-size:11px;padding-inline:6px}
+      #home-view .view-options button {padding-inline:5px}
+      body.whole:not(.gardening) :is(#home-plus,#home-minus) {min-width:33px}
+      body.whole:not(.gardening) header button {font-size:12px;padding-inline:7px}
+      body.whole:not(.gardening) .footnote {padding-inline:9px}
+    }
     @media(max-height:580px){#room-switcher{display:none}body.whole:not(.gardening) #home-view{--dock:111px!important}.home-camera,.home-zoom{bottom:calc(var(--dock) + 6px)}}
 
 
+    #idea-track:not([hidden]){display:flex;position:absolute;z-index:4;top:54px;left:50%;transform:translateX(-50%);border-radius:22px;align-items:center;background:#fffaef;box-shadow:0 3px 13px #69422326}
+    #idea-track button{font-size:12px;font-weight:600;color:#88502b;padding:9px 12px;background:transparent}
+    #idea-track #idea-check.ready{background:#48765e;color:white}
+    #idea-track #idea-close{padding:7px 12px;font-size:14px}
+    body:is(.whole,.viewing,.working) #idea-track:not([hidden]){display:none}
+    dialog[data-kind=inspiration] .row{padding:10px;gap:8px}
+    dialog[data-kind=inspiration] .row small{letter-spacing:0}
+    dialog[data-kind=inspiration] .row button{padding:9px;font-size:12px}
+    dialog[data-kind=inspiration] .chapter{margin-top:0}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -641,7 +689,11 @@
   <main><div id="home-view">
     <div id="home-pad"></div><div id="home-pins"></div>
     <div id="storeys" hidden><button data-floor="0">全屋</button><button data-floor="1">一楼</button><button data-floor="2">二楼</button></div>
-    <div class="home-nav"><button id="home-samples">预览样板</button><button id="home-angle">俯视</button><button id="home-labels" aria-pressed="true">房名</button><button id="home-garden">✿ 花园</button></div>
+    <div class="home-nav">
+      <button id="home-inspiration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.8 2.5C11 9 12.3 10.4 18.6 12c-6.3 1.6-7.6 3-8.8 9.5C8.5 15 7.2 13.6 1 12 7.2 10.4 8.5 9 9.8 2.5Z"/><path d="m18.9.7 1.2 3.2 3.2 1.2-3.2 1.1-1.2 3.3-1.1-3.3-3.3-1.1 3.3-1.2ZM18 15.6l.9 2.5 2.4.9-2.4.8-.9 2.5-.9-2.5-2.4-.8 2.4-.9Z"/></svg>今日灵感</button>
+      <button id="home-garden">✿ 花园</button>
+      <div class="view-options" role="group" aria-label="整屋视图"><button id="home-samples">预览样板</button><button id="home-angle">俯视</button><button id="home-labels" aria-pressed="true">房名</button></div>
+    </div>
     <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
     <div id="garden-panel">
       <button id="yard-open">布置庭院</button>
@@ -655,6 +707,7 @@
     <div class="home-zoom"><button id="home-undo" hidden>撤销搬家</button><button id="home-minus" aria-label="缩小整屋">−</button><button id="home-reset">复位</button><button id="home-plus" aria-label="放大整屋">＋</button></div>
     <div class="home-bottom"><div id="room-switcher" role="group" aria-label="选择要布置的房间"></div><div class="room-choice"><div aria-live="polite"><b id="home-focus"></b><small id="home-detail"></small></div><button id="home-move">搬家</button><button id="home-enter">布置房间</button></div></div>
   </div><div class="scene-actions"><button id="open-home">‹ 回整屋</button><button onclick="themeDialog()">配色</button><button id="window-view" onclick="windowDialog()">窗景</button><button id="daylight" onclick="night()">夜晚</button><button onclick="reset()">复位</button><button id="tour" hidden>环绕</button><button id="view-room" aria-pressed="false">全景</button></div>
+    <div id="idea-track" hidden><button id="idea-check"></button><button id="idea-close" aria-label="收起灵感提示">×</button></div>
     <div id="spacing" hidden></div>
     <button id="try-layout" hidden onclick="tryLayout()">试摆方案</button>
     <div id="room-bar" role="group" aria-label="切换房间"></div>
@@ -677,7 +730,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.39.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.40.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
