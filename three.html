@@ -678,6 +678,36 @@
     dialog[data-kind=inspiration] .row small{letter-spacing:0}
     dialog[data-kind=inspiration] .row button{padding:9px;font-size:12px}
     dialog[data-kind=inspiration] .chapter{margin-top:0}
+    /* The shutter shares the camera controls' baseline. Keep undo out of that row. */
+    #home-camera-shot:not([hidden]) {
+      position:fixed;bottom:calc(var(--dock) + 6px);left:50%;transform:translateX(-50%);
+      width:43px;height:43px;display:grid;place-items:center;padding:0;
+      color:#fff9eb;background:#a74d39;border:2px solid #fff5e2;border-radius:50%;
+      box-shadow:0 3px 10px #853d2e35,inset 0 0 0 1px #923e2c
+    }
+    #home-camera-shot svg {width:23px;height:23px}
+    #home-view:has(#home-garden[hidden]) #home-camera-shot {display:none}
+    body.whole:not(.gardening) #home-undo:not([hidden]) {
+      position:absolute;right:0;bottom:calc(100% + 7px);box-shadow:0 2px 9px #674c3817
+    }
+    @media(max-width:405px){#home-view:has(#home-undo:not([hidden])) #home-help{display:none}}
+    .print-preview {
+      display:block;max-width:100%;width:auto;max-height:min(41dvh,370px);height:auto;margin:0 auto 14px;
+      object-fit:contain;border-radius:10px;box-shadow:0 3px 13px #7345261c
+    }
+    .print-styles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:17px;background:#f3e6d8;margin:0 0 12px}
+    .print-styles button {padding:8px 3px;min-width:0;background:transparent;color:#765343;border-radius:13px;font-size:13px;font-weight:600;white-space:normal}
+    .print-styles button[aria-pressed=true] {color:#943e29;background:#fffdf7;box-shadow:0 2px 6px #7748261c}
+    .print-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .print-grid button {min-width:0;display:flex;flex-direction:column;gap:8px;text-align:left;padding:6px 6px 10px;background:#fffdf8;border:1px solid #efdfcd;border-radius:15px;box-shadow:0 3px 8px #754a2910}
+    .print-grid img {display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#f7ecdf;border-radius:10px}
+    .print-grid span {display:block;width:100%;padding:0 4px;font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+    .print-tools {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+    .print-tools :is(button,a) {flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:15px;font-size:13px;font-weight:600;line-height:1.3;text-decoration:none;background:#f3e7da;color:#795744}
+    .print-tools a {color:#fffdf3;background:#49735e}
+    .print-tools button:disabled {opacity:.55}
+    .print-tools a:focus-visible {outline:3px solid #b46d4b;outline-offset:2px}
+    @media(max-width:350px){.print-styles button,.print-tools :is(button,a){font-size:12px}.print-grid{gap:8px}}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -694,7 +724,9 @@
       <button id="home-garden">✿ 花园</button>
       <div class="view-options" role="group" aria-label="整屋视图"><button id="home-samples">预览样板</button><button id="home-angle">俯视</button><button id="home-labels" aria-pressed="true">房名</button></div>
     </div>
-    <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span></div>
+    <div class="home-camera"><div id="home-orbit"><button id="home-left" aria-label="向左旋转九十度">↶ 90°</button><button id="home-right" aria-label="向右旋转九十度">90° ↷</button></div><span id="home-help"></span>
+      <button id="home-camera-shot" aria-label="作品拍照" title="作品拍照"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 6.8h3l1.6-2.6h5.8l1.6 2.6h3A2.5 2.5 0 0 1 22 9.3v8.1a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 17.4V9.3a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="12" cy="13" r="4.1"/><circle cx="18.5" cy="9.8" r=".9" fill="currentColor" stroke="none"/></svg></button>
+    </div>
     <div id="garden-panel">
       <button id="yard-open">布置庭院</button>
       <div id="yard-editor">
@@ -730,7 +762,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.40.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.41.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
