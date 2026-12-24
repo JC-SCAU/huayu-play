@@ -793,6 +793,26 @@
       #sky-brief b{font-size:15px}
       #sky-brief p{margin:2px 0;line-height:1.35}
     }
+    @media(min-width:540px) and (max-height:520px) and (orientation:landscape){
+      /* Keep the room usable even when the phone is only 320px tall. */
+      body:not(.whole,.viewing){
+        display:grid;grid-template-columns:minmax(0,1fr) clamp(248px,42vw,350px);grid-template-rows:auto minmax(0,1fr) auto;
+        padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)
+      }
+      body:not(.whole,.viewing) :is(header,#job-bar){grid-area:1/1;padding:6px;gap:4px}
+      body:not(.whole,.viewing) header b{font-size:16px;overflow:hidden;text-overflow:ellipsis}
+      body:not(.whole,.viewing) header button{font-size:12px;padding-inline:7px}
+      body:not(.whole,.viewing) main{grid-area:2/1/4/2;min-width:0}
+      .scene-actions{gap:3px;right:6px}
+      .scene-actions button{padding:8px 6px}
+      footer{grid-area:1/2/3/3;overflow:auto;padding:8px;border-radius:18px 0 0 0}
+      #catalog-count{display:none}
+      .catalog-filters button{padding-inline:5px}
+      nav button,footer>section button{padding-inline:4px;font-size:12px}
+      body:not(.whole,.viewing) .footnote{grid-area:3/2;padding-inline:7px}
+      body:not(.whole,.viewing) :is(#studio,#journal){font-size:11px;padding-inline:1px}
+      #room-bar:not([hidden]){bottom:max(3px,env(safe-area-inset-bottom))}
+    }
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -856,7 +876,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.42.1</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.42.2</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
