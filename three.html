@@ -310,6 +310,7 @@
     body.viewing .ver {position:fixed;left:12px;bottom:max(9px,env(safe-area-inset-bottom));background:#fffaf2de;padding:3px 6px;border-radius:6px}
     body.viewing .footnote {display:contents}
     body.viewing #journal {display:none}
+    body.viewing #studio {position:fixed;right:12px;bottom:max(9px,env(safe-area-inset-bottom));background:#fffaf2ed;padding:5px 10px;border-radius:14px}
     body { background:radial-gradient(ellipse at 48% 44%,#fff6dc 0%,#f9dfce 64%,#edc8bb); }
     body.night { background:radial-gradient(ellipse at 50% 46%,#c3b4c7,#716c92 78%,#504f73); }
     header { padding:max(12px,env(safe-area-inset-top)) 14px 4px; flex-wrap:nowrap; gap:6px; }
@@ -813,6 +814,37 @@
       body:not(.whole,.viewing) :is(#studio,#journal){font-size:11px;padding-inline:1px}
       #room-bar:not([hidden]){bottom:max(3px,env(safe-area-inset-bottom))}
     }
+    @media(min-width:540px) and (max-width:700px) and (max-height:520px) and (orientation:landscape) {
+      body:not(.whole,.viewing) .footnote .ver {position:fixed;left:max(7px,env(safe-area-inset-left));bottom:max(5px,env(safe-area-inset-bottom));padding:2px 4px;background:#fffaf2df;border-radius:6px}
+    }
+    /* Furniture drawer and selected item controls */
+    footer #hint {color:#775444;font-size:12px;line-height:16px}
+    footer #furniture-search::placeholder {color:#876b60}
+    footer #catalog-count {color:#805c4c}
+    footer .catalog-filters button[aria-pressed=true] {background:#b64837;font-weight:650;box-shadow:0 2px 4px #92423124}
+    footer nav button.on {background:#f8ded0;color:#913524;box-shadow:inset 0 0 0 1px #eab39e}
+    footer article {scroll-padding-inline:2px}
+    footer article button {background:linear-gradient(#fff9ef,#f9ebdd);box-shadow:0 2px 3px #7943270d,inset 0 1px #fff}
+    footer article button.locked {background:#f5f0ec;border-color:#e6ddd6}
+    footer article button:is(:active,:focus-visible) {background:#ffe7d6;border-color:#bc513f;box-shadow:inset 0 0 0 1px #bc513f}
+    footer article small {font-size:12px;line-height:16px;color:#57392f}
+    footer .item-status {font-size:11px;color:#984933;font-weight:550}
+    footer .owned .item-status {color:#486638}
+    footer.editing {display:flex;flex-direction:column}
+    footer.editing #hint {display:block;order:-1;font-weight:600;color:#864d39}
+    footer.editing #paint:not([hidden])~#hint {display:none}
+    footer.editing #tools {gap:6px;max-width:560px;width:100%;margin-inline:auto}
+    #tools button,#tools button.yes {flex:1 0 22%;min-height:36px;padding:6px 2px;font-size:13px;font-weight:600;border-radius:13px}
+    #tools button.yes {order:1;background:#b74835}
+    #tools button.yes:first-child {order:3;background:#f8dcca;color:#903c2a;flex-basis:30%}
+    #tools .slider {order:2;background:#f7efe6;min-height:34px;min-width:0;color:#734f40;font-weight:600;white-space:nowrap;border-radius:13px}
+    #tools .slider input {margin:0;height:22px;min-width:32px}
+    @media(max-width:355px),(max-height:520px) {
+      footer #hint {font-size:11px}
+      footer.editing #tools {gap:4px}
+      #tools button,#tools button.yes {font-size:12px;min-height:33px}
+      #tools .slider {padding:5px 7px;min-height:32px}
+    }
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -876,7 +908,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.42.4</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.42.5</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
