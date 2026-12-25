@@ -845,6 +845,66 @@
       #tools button,#tools button.yes {font-size:12px;min-height:33px}
       #tools .slider {padding:5px 7px;min-height:32px}
     }
+    /* Keep floor controls level with weather and reserve a gap at 320px. */
+    #home-view #storeys:not([hidden]) {
+      gap:2px;padding:3px;border-radius:22px;background:#fffaf2f5;
+      box-shadow:0 3px 10px #71402522,inset 0 0 0 1px #fffdf5
+    }
+    #home-view #storeys button {
+      min-height:36px;min-width:clamp(47px,14vw,57px);padding:0 8px;
+      font-weight:600;border-radius:19px;background:transparent;color:#735340
+    }
+    #home-view #storeys button[aria-pressed=true] {
+      background:#426c59;color:white;box-shadow:0 2px 4px #39584130
+    }
+    #home-view:has(>#storeys:not([hidden])) #home-pins button {
+      padding-inline:7px;white-space:nowrap;font-weight:600
+    }
+    #home-view:has(>#storeys:not([hidden])) #home-pins :is([data-unit="1"],[data-unit="3"]):not([aria-pressed=true]) {
+      color:#305a48;background:#f0faeff5;box-shadow:0 2px 7px #36574126,inset 0 0 0 1px #c1d7bc
+    }
+    @media(min-width:540px) and (max-height:480px){
+      /* The transparent center of .home-nav otherwise absorbs floor taps. */
+      #home-view #storeys:not([hidden]) {z-index:1;top:calc(max(12px,env(safe-area-inset-top)) + 49px)}
+      #home-view #storeys button {min-width:49px}
+      /* Separate the floors when projected labels would stack over one another. */
+      #home-view:has(>#storeys:not([hidden])) #home-pins:not([hidden]){
+        inset:calc(max(12px,env(safe-area-inset-top)) + 95px) 0 auto;
+        width:min(94%,520px);margin:auto;display:grid;
+        grid-template-columns:92px 1fr 92px;grid-template-rows:37px 32px 32px;
+        grid-template-areas:". . living" "bed . kitchen" "study . tea";row-gap:5px
+      }
+      #home-view:has(>#storeys:not([hidden])) #home-pins button {
+        position:static;transform:none;padding:0 4px;font-size:11px
+      }
+      #home-view:has(>#storeys:not([hidden])) #home-pins [data-unit="0"]{grid-area:living}
+      #home-view:has(>#storeys:not([hidden])) #home-pins [data-unit="1"]{grid-area:bed}
+      #home-view:has(>#storeys:not([hidden])) #home-pins [data-unit="2"]{grid-area:kitchen}
+      #home-view:has(>#storeys:not([hidden])) #home-pins [data-unit="3"]{grid-area:study}
+      #home-view:has(>#storeys:not([hidden])) #home-pins [data-unit="4"]{grid-area:tea}
+      #home-view:has(>#storeys:not([hidden])) #home-weather:not([hidden]){width:92px}
+    }
+    @media(min-width:540px) and (max-height:385px){
+      #home-view:has(>#storeys:not([hidden])) #home-pins:not([hidden]){
+        grid-template-columns:81px 81px 1fr 81px 81px;gap:3px 4px;
+        top:calc(max(12px,env(safe-area-inset-top)) + 92px);
+        grid-template-rows:repeat(2,clamp(25px,calc(50dvh - 135px),36px));
+        grid-template-areas:". bed . living kitchen" ". study . tea tea"
+      }
+      #home-view:has(>#storeys:not([hidden])) #home-pins button{min-height:0;font-size:10px}
+      #home-view:has(>#storeys:not([hidden])) #home-weather:not([hidden]){width:81px}
+    }
+    .loft-layouts{display:flex;gap:5px;margin:9px 0 4px}
+    .loft-layouts button{flex:1;background:#f5e9db;color:#76513d;font-size:12px;padding:8px 0;box-shadow:none}
+    .loft-layouts [aria-pressed=true]{background:#567762;color:#fff}
+    .floorplan.real-plan.loft-plan{height:auto;width:100%;max-width:390px;margin-inline:auto}
+    .loft-plan.upstairs{min-height:122px}
+    .loft-plan .unit svg{width:94%;height:94%}
+    .modal-body:has(.loft-layouts) :is(.loft-layouts,.estates,.plan-levels) button{min-height:34px;padding-block:6px}
+    .modal-body:has(.loft-layouts) .plan-levels span{color:#714837;font-weight:600}
+    .loft-plan:not(.upstairs){max-width:min(100%,350px);margin-bottom:30px}
+    .loft-plan .plan-balcony{width:52%}
+    .loft-plan .unit-label{background:#fff8eace;padding:1px 4px;border-radius:4px}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -908,7 +968,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.42.5</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.43.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
