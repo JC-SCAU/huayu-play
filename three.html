@@ -927,19 +927,22 @@
       padding:0;display:grid;place-items:center;border-width:2px;line-height:1
     }
     @media(max-height:740px){
-      dialog:has(.corner-plan){max-height:97dvh}
-      dialog:has(.corner-plan) .modal-head{padding:6px 16px}
-      dialog:has(.corner-plan) .modal-head h2{margin:0;font-size:18px}
-      dialog:has(.corner-plan) .modal-eyebrow{display:none}
-      dialog:has(.corner-plan) .modal-foot{padding:5px 14px max(6px,env(safe-area-inset-bottom))}
+      dialog:has(.corner-plan,.loft-plan.upstairs){max-height:97dvh}
+      dialog:has(.corner-plan,.loft-plan.upstairs) .modal-head{padding:6px 16px}
+      dialog:has(.corner-plan,.loft-plan.upstairs) .modal-head h2{margin:0;font-size:18px}
+      dialog:has(.corner-plan,.loft-plan.upstairs) .modal-eyebrow{display:none}
+      dialog:has(.corner-plan,.loft-plan.upstairs) .modal-foot{padding:5px 14px max(6px,env(safe-area-inset-bottom))}
       .floorplan.loft-plan.corner-plan{max-width:clamp(231px,calc(100dvh - 337px),285px);margin-bottom:64px}
     }
     @media(min-width:540px) and (max-height:480px){
-      dialog:has(.corner-plan){width:min(96vw,660px);max-width:96vw}
-      dialog[data-kind=plan] .modal-body:has(.corner-plan){
+      dialog:has(.corner-plan,.loft-plan.upstairs){width:min(96vw,660px);max-width:96vw}
+      dialog[data-kind=plan] .modal-body:has(.corner-plan,.loft-plan.upstairs){
         display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:6px 14px 10px
       }
-      .modal-body:has(.corner-plan)>:not(.corner-plan){grid-column:1}
+      .modal-body:has(.corner-plan,.loft-plan.upstairs)>:not(.loft-plan){grid-column:1}
+      .floorplan.loft-plan.upstairs{
+        grid-area:1/2/8/3;align-self:start;position:sticky;top:0;margin-top:0
+      }
       .floorplan.loft-plan.corner-plan{
         grid-area:1/2/8/3;align-self:start;position:sticky;top:0;
         max-width:clamp(201px,calc(100dvh - 119px),285px);margin-top:0
@@ -950,10 +953,29 @@
       .corner-plan .plan-core button{min-height:25px}
       .corner-plan .plan-wing span{font-size:10px;top:calc(50% + 1px);line-height:1.2}
       .floorplan.corner-plan .unit-label{font-size:10px}
-      .modal-body:has(.corner-plan) .plan-levels{margin-top:3px}
-      .modal-body:has(.corner-plan) .plan-levels button{padding-inline:8px}
-      .modal-body:has(.corner-plan) .loft-layouts button{font-size:11px}
+      .modal-body:has(.corner-plan,.loft-plan.upstairs) .plan-levels{margin-top:3px}
+      .modal-body:has(.corner-plan,.loft-plan.upstairs) .plan-levels button{padding-inline:8px}
+      .modal-body:has(.corner-plan,.loft-plan.upstairs) .loft-layouts button{font-size:11px}
     }
+    .floorplan.loft-plan.upstairs{width:calc(100% - 23px);margin-left:max(23px,calc(50% - 195px))}
+    .loft-plan :is(.plan-bay,.plan-passage){
+      position:absolute;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;
+      display:grid;place-items:center;font-size:10px;font-weight:600;line-height:1;letter-spacing:0
+    }
+    .loft-plan .plan-bay{
+      left:auto;right:100%;top:40.5%;transform:translateY(-50%);writing-mode:vertical-rl;text-orientation:upright;
+      width:24px;height:61%;min-height:36px;border:3px solid #ae8769;border-right:0;
+      border-radius:9px 0 0 9px;background:#d9f1f1;color:#365d64;
+      box-shadow:inset 3px 0 #8fbcc5,inset 5px 0 #f7ffff;padding-left:4px
+    }
+    .loft-plan .unit[data-room="2"]{z-index:2}
+    .loft-plan .unit[data-room="2"] .unit-count{bottom:9px}
+    .loft-plan .unit[data-room="2"].south:after{display:none}
+    .loft-plan .plan-passage{
+      bottom:-9px;height:14px;width:59%;min-width:48px;
+      background:#fff0d4;border-inline:2px solid #956348;color:#764929
+    }
+    .loft-plan .unit[data-room="0"] .unit-label{top:9px}
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -1017,7 +1039,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.44.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.45.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
