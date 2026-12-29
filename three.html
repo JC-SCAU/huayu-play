@@ -894,7 +894,7 @@
       #home-view:has(>#storeys:not([hidden])) #home-pins button{min-height:0;font-size:10px}
       #home-view:has(>#storeys:not([hidden])) #home-weather:not([hidden]){width:81px}
     }
-    .loft-layouts{display:flex;gap:5px;margin:9px 0 4px}
+    .loft-layouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:9px 0 4px}
     .loft-layouts button{flex:1;background:#f5e9db;color:#76513d;font-size:12px;padding:8px 0;box-shadow:none}
     .loft-layouts [aria-pressed=true]{background:#567762;color:#fff}
     .floorplan.real-plan.loft-plan{height:auto;width:100%;max-width:390px;margin-inline:auto}
@@ -905,6 +905,55 @@
     .loft-plan:not(.upstairs){max-width:min(100%,350px);margin-bottom:30px}
     .loft-plan .plan-balcony{width:52%}
     .loft-plan .unit-label{background:#fff8eace;padding:1px 4px;border-radius:4px}
+    .loft-layouts button{letter-spacing:0;white-space:nowrap}
+    @media(max-width:355px){.loft-layouts button{font-size:11px}}
+    .floorplan.loft-plan.corner-plan{margin-bottom:84px}
+    .corner-plan .unit[data-room="0"]{border-bottom-right-radius:0}
+    .corner-plan .plan-wing{
+      position:absolute;right:0;top:calc(100% - 3px);width:var(--wing-width);
+      height:calc(var(--wing-depth) + 3px);background:inherit;
+      border-radius:0 0 6px 6px;box-shadow:0 3px 0 3px #ae8769
+    }
+    .corner-plan .focus-room .plan-wing{
+      box-shadow:0 3px 0 3px #ae8769,inset 2.5px -2.5px #c95a44,inset -2.5px 0 #c95a44
+    }
+    .corner-plan .plan-wing span{
+      position:absolute;top:50%;left:calc(100% + 12px);transform:translateY(calc(-50% + 5px));
+      font-size:11px;font-weight:600;line-height:1.5;color:#704933;letter-spacing:0
+    }
+    .corner-plan .unit svg.corner-map{inset:0;width:100%;height:calc(100% + var(--wing-depth));pointer-events:none}
+    .corner-plan .plan-balcony{
+      width:calc(100% - var(--wing-width));height:var(--balcony-depth);
+      padding:0;display:grid;place-items:center;border-width:2px;line-height:1
+    }
+    @media(max-height:740px){
+      dialog:has(.corner-plan){max-height:97dvh}
+      dialog:has(.corner-plan) .modal-head{padding:6px 16px}
+      dialog:has(.corner-plan) .modal-head h2{margin:0;font-size:18px}
+      dialog:has(.corner-plan) .modal-eyebrow{display:none}
+      dialog:has(.corner-plan) .modal-foot{padding:5px 14px max(6px,env(safe-area-inset-bottom))}
+      .floorplan.loft-plan.corner-plan{max-width:clamp(231px,calc(100dvh - 337px),285px);margin-bottom:64px}
+    }
+    @media(min-width:540px) and (max-height:480px){
+      dialog:has(.corner-plan){width:min(96vw,660px);max-width:96vw}
+      dialog[data-kind=plan] .modal-body:has(.corner-plan){
+        display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:6px 14px 10px
+      }
+      .modal-body:has(.corner-plan)>:not(.corner-plan){grid-column:1}
+      .floorplan.loft-plan.corner-plan{
+        grid-area:1/2/8/3;align-self:start;position:sticky;top:0;
+        max-width:clamp(201px,calc(100dvh - 119px),285px);margin-top:0
+      }
+      .corner-plan .unit-label{top:4px}
+      .corner-plan .unit-count{bottom:4px}
+      .corner-plan .plan-core span{min-height:0;font-size:10px}
+      .corner-plan .plan-core button{min-height:25px}
+      .corner-plan .plan-wing span{font-size:10px;top:calc(50% + 1px);line-height:1.2}
+      .floorplan.corner-plan .unit-label{font-size:10px}
+      .modal-body:has(.corner-plan) .plan-levels{margin-top:3px}
+      .modal-body:has(.corner-plan) .plan-levels button{padding-inline:8px}
+      .modal-body:has(.corner-plan) .loft-layouts button{font-size:11px}
+    }
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -968,7 +1017,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.43.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.44.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
