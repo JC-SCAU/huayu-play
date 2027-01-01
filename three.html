@@ -1083,6 +1083,41 @@
       dialog[data-kind=restyle] .modal-body:has(.pair-preview){grid-template-columns:minmax(0,1.35fr) minmax(194px,1fr);column-gap:10px}
       dialog[data-kind=restyle] .pair-preview button{font-size:12px}
     }
+    .pair-cost:not([hidden]){
+      display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 6px;padding:8px 12px;border-radius:13px;background:#f7ead7;
+      color:#77533d;font-size:12px;line-height:1.45;overflow-wrap:anywhere
+    }
+    .pair-cost>span{grid-column:1/-1}
+    .pair-cost .pair-owned{
+      grid-area:1/2;display:flex;gap:5px;align-items:center;min-height:32px;padding:0 6px;
+      border-radius:10px;background:#fffcf4;color:#405f4f;font-weight:600;white-space:nowrap;cursor:pointer
+    }
+    .pair-cost .pair-owned input{width:16px;height:16px;margin:0;accent-color:#416b58}
+    .pair-cost:has(#pair-owned:checked){background:#e8efdf;color:#46614c}
+    .pair-cost:has(#pair-owned:checked) strong{color:#335b44}
+    .pair-cost strong{color:#90412d;font-size:13px;font-variant-numeric:tabular-nums}
+    dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])){row-gap:8px}
+    dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])) .layout-photo{
+      height:clamp(125px,calc(94dvh - 404px),350px)
+    }
+    @media(max-height:670px){
+      dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])) .layout-photo{
+        height:clamp(110px,calc(94dvh - 349px),278px)
+      }
+      dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])) .restyle-note{font-size:12px;line-height:1.4}
+      .pair-cost:not([hidden]){padding:6px 10px;gap:2px}
+    }
+    @media(min-width:520px) and (max-height:510px){
+      dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])){
+        grid-template-columns:minmax(0,1fr) minmax(222px,49%);grid-template-rows:1fr auto 1fr;row-gap:4px;padding-block:4px
+      }
+      dialog[data-kind=restyle] .modal-body:has(.pair-cost:not([hidden])) .layout-photo{
+        grid-area:1/1/4/2;height:clamp(115px,calc(97dvh - 148px),320px)
+      }
+      .pair-cost:not([hidden]){grid-area:3/2;align-self:start;font-size:11px;line-height:1.35;padding:4px 7px}
+      .pair-cost strong{font-size:12px}
+      .pair-cost .pair-owned{min-height:29px;padding:0 4px;gap:4px}
+    }
   </style>
   <header>
     <b>花屿小屋<small id="room-name"></small></b
@@ -1148,7 +1183,7 @@
       ><button onclick="photo()">拍照</button>
     </section>
   </footer>
-  <div class="footnote"><span class="ver">v1.50.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
+  <div class="footnote"><span class="ver">v1.51.0</span><button id="studio">设计工作室</button><button id="journal" onclick="journal()">小屋手账 ›</button></div>
   <div id="notice" role="status" aria-live="polite"></div>
   <dialog aria-labelledby="modal-title"></dialog>
   <script src="home3.js"></script>
